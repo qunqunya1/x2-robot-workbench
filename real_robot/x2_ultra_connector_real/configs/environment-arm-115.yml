@@ -1,0 +1,12 @@
+name: xlq-arm-115
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pinocchio=4.1.0
+  - numpy=2.2.6
+  - scipy=1.15.2
+  - pillow>=10
+# ROS2/rclpy/aimdk_msgs are loaded read-only through /workspace/container/env.sh.
+# No packages are installed into ROS, the firmware SDK or other containers.

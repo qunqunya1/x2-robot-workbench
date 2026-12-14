@@ -1,0 +1,12 @@
+{
+  "name": "X2 Ultra + original OmniPicker",
+  "dynamics_urdf": "models/x2_ultra_omnipicker/x2_ultra_omnipicker.urdf",
+  "collision_urdf": "models/x2_ultra_omnipicker/x2_ultra_omnipicker_simple_collision.urdf",
+  "flange_sensor_config": "configs/virtual_flange_sensor.json",
+  "compatibility_confirmed_by_user": true,
+  "hardware_validated": false,
+  "terminal_inertia_identified": false,
+  "grasp_tcp_calibrated": false,
+  "finger_pose": "vendor zero-angle fixed snapshot",
+  "validation_report": "reports/omnipicker_selected_v2/summary.json"
+}

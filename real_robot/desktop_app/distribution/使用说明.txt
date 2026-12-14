@@ -1,0 +1,25 @@
+X2 实机工作台 · Windows x64 分享版
+
+1. 解压整个压缩包到可写目录，双击「启动工作台.cmd」。
+   工作台使用 Windows 的 .NET Framework 4.8、WebView2 Runtime 和 OpenSSH 客户端。
+   如果缺少 WebView2 Runtime，可从微软下载 Evergreen Runtime。
+   https://developer.microsoft.com/microsoft-edge/webview2/
+
+2. 连接机器人前，确保电脑能访问实验室的机器人网络，并向设备管理员取得 SSH 授权。
+   在终端先用 ssh agi@10.0.1.41（有线）或 ssh agi@192.168.31.149（Wi-Fi）登录一次。
+   首次出现主机指纹时，与设备管理员核对后一致再接受。已登记的目标会继续由 Windows OpenSSH 检查。
+   使用 SSH 密钥的用户沿用自己的配置。使用密码的用户双击「配置SSH密码.cmd」，
+   输入自己的凭据。密码由 Windows 为当前用户加密保存。
+
+3. 打开工作台，选对应地址并点击「连接实机」。分享版使用已经部署的 x2-xlq-dev
+   和机载 8765 工作台。可使用实机面板、Pico 遥操、双臂预设、遥操采集和数据下载。
+
+4. 如需在本机查看 LeRobot v3 动作和视频，先安装 64 位 Python 3.10 至 3.13，
+   然后联网运行一次「安装回放依赖.cmd」。完成后从「X2 遥操 → 回放」打开数据集。
+   https://www.python.org/downloads/windows/
+
+桌面 YOLO、桌面 RGB-D 快照与严格回放、重力采集、摩擦标定及 Pinocchio 离线演示依赖完整项目环境。
+机载面板的在线 RGB-D 预览、六维力显示及遥操录包仍通过已部署的机载服务使用。
+
+包内有启动所需的界面、机载连接脚本和回放模型定义。机器人凭据、SSH 私钥、历史预设、
+采集记录、实验数据和训练权重由使用者分别管理。

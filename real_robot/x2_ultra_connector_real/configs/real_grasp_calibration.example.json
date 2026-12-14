@@ -1,0 +1,20 @@
+{
+  "coordinate_frame": "torso_link",
+  "rgb_optical_frame": "REPLACE_WITH_ACTUAL_RGB_CAMERAINFO_FRAME",
+  "depth_optical_frame": "REPLACE_WITH_ACTUAL_DEPTH_CAMERAINFO_FRAME",
+  "T_torso_depth_optical": null,
+  "T_rgb_optical_depth_optical": null,
+  "T_control_grip": {"left": null, "right": null},
+  "role_to_arm": {"plug": "left", "socket": "right"},
+  "transform_provenance": "UNSET; record factory TF/URDF/measured calibration and head encoder configuration",
+  "head_configuration_verified": false,
+  "rgb_depth_extrinsic_verified": false,
+  "camera_to_robot_measured": false,
+  "tcp_calibration_verified": false,
+  "approach_collision_checked": false,
+  "workspace_bounds_torso_m": [[0.15, -0.45, -0.4], [0.65, 0.45, 0.3]],
+  "depth_range_m": [0.15, 2.0],
+  "gripper_opening": 1.0,
+  "gripper_close_target": 0.0,
+  "note": "Example only. No transforms are guessed. K/D must come from each capture CameraInfo. T_control_grip starts at the current panel's configured flange sensor frame, not wrist_roll_link. Workspace and gripper setpoints require verification."
+}

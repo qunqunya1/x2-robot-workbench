@@ -1,0 +1,9 @@
+{
+  "calibration_confirmed": false,
+  "sensor_convention": "environment_on_robot",
+  "wrist_from_sensor": {
+    "left": [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]],
+    "right": [[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]]
+  },
+  "note": "UNVERIFIED identity placeholders. T_wrist_sensor maps sensor coordinates to the corresponding X2 wrist_roll_link, translation in metres. Replace with measured mounting transforms. Z is not assumed to be the insertion axis. support_delta reverses the equivalent residual load; tool gravity/inertia depend on model contents, and training tare is not reproduced automatically."
+}

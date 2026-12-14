@@ -1,0 +1,1 @@
+Derived candidate from AgibotTech/agibot_x2_urdf (Mulan PSL v2). Modified locally: old-X2 arm plus donor 1.4 wrist/tool, frozen gripper, adjusted collision geometry. NOT an official old-X2 OmniPicker model.

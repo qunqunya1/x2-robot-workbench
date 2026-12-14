@@ -1,0 +1,16 @@
+{
+  "excluded_pairs": [
+    {
+      "body1": "left_wrist_yaw_link",
+      "body2": "left_wrist_roll_link",
+      "reason": "nested wrist housings separated by the pitch joint; single convex collision proxies overlap"
+    },
+    {
+      "body1": "right_wrist_yaw_link",
+      "body2": "right_wrist_roll_link",
+      "reason": "nested wrist housings separated by the pitch joint; single convex collision proxies overlap"
+    }
+  ],
+  "scope": "Only these two same-arm mechanical wrist housing pairs. Their obstacle, gripper and opposite-arm contacts remain enabled.",
+  "limitation": "Internal yaw-to-roll housing contact is not simulated. Joint limits remain enforced."
+}

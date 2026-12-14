@@ -1,0 +1,1121 @@
+{
+  "sha": "575cc6b988f976c23550e0db85aa1e5475d3652d",
+  "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/trees/575cc6b988f976c23550e0db85aa1e5475d3652d",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4622f5e656bbb368b19924835ed4b962620a9513",
+      "size": 125,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/4622f5e656bbb368b19924835ed4b962620a9513"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "adf055335332c2223e5aadc740682b3ba6e4ebab",
+      "size": 6752,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/adf055335332c2223e5aadc740682b3ba6e4ebab"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a26799b48fd0e3e14e103b8306ea94ece19d0b71",
+      "size": 3031,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/a26799b48fd0e3e14e103b8306ea94ece19d0b71"
+    },
+    {
+      "path": "README_CN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd9756bf40e488b406606d672e1511189f229bd5",
+      "size": 2946,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/cd9756bf40e488b406606d672e1511189f229bd5"
+    },
+    {
+      "path": "X2_URDF-v1.3.0",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cbdd5e1fb5b795bcdccf33f665896c3276714489",
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/trees/cbdd5e1fb5b795bcdccf33f665896c3276714489"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f764eacf341781fbf6a3b6220632f0d1c3053f0",
+      "size": 821,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/4f764eacf341781fbf6a3b6220632f0d1c3053f0"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/README_CN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2f46c0993153974d2e36053e9e39870281d51c1",
+      "size": 823,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/e2f46c0993153974d2e36053e9e39870281d51c1"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "46736252301c8015a6bdb7e29ca2a5ba0069459a",
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/trees/46736252301c8015a6bdb7e29ca2a5ba0069459a"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/head_pitch_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "972c41bb1d70564f3b4f39bfd1e6ec5a17145471",
+      "size": 3466234,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/972c41bb1d70564f3b4f39bfd1e6ec5a17145471"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/head_yaw_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9189f2c4bbac55837d79b53bc6c17840281d6c3",
+      "size": 481484,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/c9189f2c4bbac55837d79b53bc6c17840281d6c3"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/imu_in_head_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6fe8ab08621a26279df6deab33c4ece7f8819be",
+      "size": 2454684,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/a6fe8ab08621a26279df6deab33c4ece7f8819be"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/imu_in_pelvis_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b859dc52b1e5a1885cefa5d1564da5b8dab0f34d",
+      "size": 2454684,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/b859dc52b1e5a1885cefa5d1564da5b8dab0f34d"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/imu_in_torso_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c925ab6911af9b900b22fc3a73a400d342ccfb31",
+      "size": 2454684,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/c925ab6911af9b900b22fc3a73a400d342ccfb31"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/left_ankle_pitch_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbf616c36a2ed08369ae00df4c4ebca6bf98d9e0",
+      "size": 965884,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/dbf616c36a2ed08369ae00df4c4ebca6bf98d9e0"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/left_ankle_roll_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2763fc2dde5a7105c1854f5c6c5fdc9a9cf90cc1",
+      "size": 3574584,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/2763fc2dde5a7105c1854f5c6c5fdc9a9cf90cc1"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/left_elbow_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7809615a4ef73be47c55673e7313e430bb58e98",
+      "size": 1367484,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/b7809615a4ef73be47c55673e7313e430bb58e98"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/left_hip_pitch_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be5fa64726f3ff3b1c73b2871f5186c756caa955",
+      "size": 2171684,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/be5fa64726f3ff3b1c73b2871f5186c756caa955"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/left_hip_roll_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56375978c8b203e5dd0be5de3eeb715719e18e21",
+      "size": 4169384,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/56375978c8b203e5dd0be5de3eeb715719e18e21"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/left_hip_yaw_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9d2976688cf1983eb8689f5eec6c0c8e6081e7e",
+      "size": 4306384,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/a9d2976688cf1983eb8689f5eec6c0c8e6081e7e"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/left_knee_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "992c174ccf9ac295e23aca482f1588ae8b788fb4",
+      "size": 4795984,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/992c174ccf9ac295e23aca482f1588ae8b788fb4"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/left_shoulder_pitch_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79588a46d8c66f5118dbe3160d1e8e0c8964351a",
+      "size": 900484,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/79588a46d8c66f5118dbe3160d1e8e0c8964351a"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/left_shoulder_roll_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3e6b4953e7be581080ca1baf16956742000f2ee",
+      "size": 2411584,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/b3e6b4953e7be581080ca1baf16956742000f2ee"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/left_shoulder_yaw_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75d01494304582977ae872c7f42d332487a15d63",
+      "size": 1891984,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/75d01494304582977ae872c7f42d332487a15d63"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/left_wrist_fist_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a540a30d1c2997d78f853cfd378b01c56d08ec86",
+      "size": 4398484,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/a540a30d1c2997d78f853cfd378b01c56d08ec86"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/left_wrist_pitch_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "779ab323fcd55bf08c33c6f548b19ea747013408",
+      "size": 2256634,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/779ab323fcd55bf08c33c6f548b19ea747013408"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/left_wrist_roll_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42b37264d12dfb95a8e76f3ff51ae6f5c5eb9fec",
+      "size": 1910184,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/42b37264d12dfb95a8e76f3ff51ae6f5c5eb9fec"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/left_wrist_yaw_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39c9b7623edc58b2b2c6b44e00e6e1b032fd229a",
+      "size": 1840184,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/39c9b7623edc58b2b2c6b44e00e6e1b032fd229a"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/meshes",
+      "mode": "120000",
+      "type": "blob",
+      "sha": "945c9b46d684f08ec84cb316e1dc0061e361f794",
+      "size": 1,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/945c9b46d684f08ec84cb316e1dc0061e361f794"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/pelvis.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b82050ea18b31c5956a59b449ac5c510cfa796b",
+      "size": 2889984,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/9b82050ea18b31c5956a59b449ac5c510cfa796b"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/rgb_head_center_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f804b3ef9e048105694703b0778d09d680da27e4",
+      "size": 1146834,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/f804b3ef9e048105694703b0778d09d680da27e4"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/rgb_head_rear_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1007cf19b090536f2ad40346a8f85618becd1d24",
+      "size": 673434,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/1007cf19b090536f2ad40346a8f85618becd1d24"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/rgbd_head_front_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8b758d1aac1dd84bc54a51cc633df521d11008f",
+      "size": 24084,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/a8b758d1aac1dd84bc54a51cc633df521d11008f"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/right_ankle_pitch_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5ebd6ff395b0de4c6409cd89b0496b2fe2bb2e7",
+      "size": 965884,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/f5ebd6ff395b0de4c6409cd89b0496b2fe2bb2e7"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/right_ankle_roll_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1441a2898961cefcde8fee255c2b4f1183e4b16d",
+      "size": 3574584,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/1441a2898961cefcde8fee255c2b4f1183e4b16d"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/right_elbow_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f1511d8e2fe3d2af2cd5026ad810733f17ec1ed",
+      "size": 1403184,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/8f1511d8e2fe3d2af2cd5026ad810733f17ec1ed"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/right_hip_pitch_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e782c3ed87907d7ad95acdab69b84f44193016ac",
+      "size": 2164084,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/e782c3ed87907d7ad95acdab69b84f44193016ac"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/right_hip_roll_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d26f5bd439c0905e2ce90724b2820125af581c9",
+      "size": 4187784,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/2d26f5bd439c0905e2ce90724b2820125af581c9"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/right_hip_yaw_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b27915c7d36dc80590a6b77f9659bd5f6cef431e",
+      "size": 4296684,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/b27915c7d36dc80590a6b77f9659bd5f6cef431e"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/right_knee_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7572d179474777e7711009277a380036c2dc09d9",
+      "size": 4786984,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/7572d179474777e7711009277a380036c2dc09d9"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/right_shoulder_pitch_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d21cf7e7bc2c64bbb0cc3cf703a4d2f6080e129",
+      "size": 904084,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/4d21cf7e7bc2c64bbb0cc3cf703a4d2f6080e129"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/right_shoulder_roll_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94c0b9a6a85b39d4ff3a7c68cbb52c97be0e9bbf",
+      "size": 2433284,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/94c0b9a6a85b39d4ff3a7c68cbb52c97be0e9bbf"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/right_shoulder_yaw_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3854f7daa6caec10591fcfa9536f9720047046a",
+      "size": 1411684,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/d3854f7daa6caec10591fcfa9536f9720047046a"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/right_wrist_fist_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc7ac649d9f57343eecf3a9a94a5e025741f339b",
+      "size": 4399684,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/cc7ac649d9f57343eecf3a9a94a5e025741f339b"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/right_wrist_pitch_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39b3fd94c1f4aac6b5476783faaaa9f00d0c06a7",
+      "size": 2255084,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/39b3fd94c1f4aac6b5476783faaaa9f00d0c06a7"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/right_wrist_roll_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96430e1158b84d84ba1cb7a973bfd240d5dd769a",
+      "size": 1800784,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/96430e1158b84d84ba1cb7a973bfd240d5dd769a"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/right_wrist_yaw_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea250d835011a85d106c5c1457045af31366d6eb",
+      "size": 1848084,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/ea250d835011a85d106c5c1457045af31366d6eb"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/stereo_head_front_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c3f95404583e35d3417292dfe21acf1b5bf96dd",
+      "size": 1742584,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/3c3f95404583e35d3417292dfe21acf1b5bf96dd"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/torso_plus_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3022fdccf987258051085486eefd5e7e5c330f28",
+      "size": 8530384,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/3022fdccf987258051085486eefd5e7e5c330f28"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/waist_pitch_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18c97c1bdafb761463f9364a0ff266ebe4fb0156",
+      "size": 963484,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/18c97c1bdafb761463f9364a0ff266ebe4fb0156"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/meshes/waist_yaw_link.STL",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4a91d8b5c962c73f1d95db5881024c28c0c12ab",
+      "size": 1395484,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/a4a91d8b5c962c73f1d95db5881024c28c0c12ab"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/scene.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "192850fd54930013ab329f6ba01a388e2f39b9b3",
+      "size": 804,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/192850fd54930013ab329f6ba01a388e2f39b9b3"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/visual",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "86cb09c1619b990ba86359526fc788db701d2069",
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/trees/86cb09c1619b990ba86359526fc788db701d2069"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/visual/x2_fist.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d8f7b32ceaab8e53e75f16a163513d650fb48b0",
+      "size": 82855,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/7d8f7b32ceaab8e53e75f16a163513d650fb48b0"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/visual/x2_ultra.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f9678acba946a9214d391c483ade50f3af0efb1",
+      "size": 98615,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/9f9678acba946a9214d391c483ade50f3af0efb1"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/x2_fist.urdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4dd3dae273bb7422ec450b32fb19eb645dedf81",
+      "size": 34118,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/d4dd3dae273bb7422ec450b32fb19eb645dedf81"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/x2_fist.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8bd54971c0c98f51a71fb215594393c3d8b8590",
+      "size": 33424,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/d8bd54971c0c98f51a71fb215594393c3d8b8590"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/x2_ultra.urdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdeab97172e255f057e62fcb9440934ecbebfacb",
+      "size": 36191,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/bdeab97172e255f057e62fcb9440934ecbebfacb"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/x2_ultra.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d8128bb148caf8f20abce844a08ae3718416e3c",
+      "size": 36884,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/2d8128bb148caf8f20abce844a08ae3718416e3c"
+    },
+    {
+      "path": "X2_URDF-v1.3.0/x2_ultra_simple_collision.urdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0076b03f4f835f8f1d092c52db212cc6b00a67d",
+      "size": 38834,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/a0076b03f4f835f8f1d092c52db212cc6b00a67d"
+    },
+    {
+      "path": "X2_URDF-v1.4.0",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f59c37726401719e6627dbefc195fc96ff66e05d",
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/trees/f59c37726401719e6627dbefc195fc96ff66e05d"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41daa889fcdf53b14ba832361fa145571923f831",
+      "size": 2373,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/41daa889fcdf53b14ba832361fa145571923f831"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/README_CN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25697b709a5ae78971f5757798d872cbedab8285",
+      "size": 2341,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/25697b709a5ae78971f5757798d872cbedab8285"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/X2-EDU.urdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d854fbac99e02f364f14e022fa8b04c9af86ec7b",
+      "size": 32484,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/d854fbac99e02f364f14e022fa8b04c9af86ec7b"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/X2-EDU.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68fca487ea3122e8c0ee7f5e385d130a62a214d7",
+      "size": 35211,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/68fca487ea3122e8c0ee7f5e385d130a62a214d7"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/X2-EDU_simple_collision.urdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8ddd278ebf6ccb5f580ccc8298f859b535f8f5c",
+      "size": 36946,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/d8ddd278ebf6ccb5f580ccc8298f859b535f8f5c"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/X2-Ultra.urdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9df0abbbf28c9513c752327d951b238e8efcd76",
+      "size": 38243,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/b9df0abbbf28c9513c752327d951b238e8efcd76"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/X2-Ultra.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93360ffc6c1b46825b5acd87d1779c8ccf7128ab",
+      "size": 38211,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/93360ffc6c1b46825b5acd87d1779c8ccf7128ab"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/X2-Ultra_omnihand.urdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d0d2982059554080f58f8f950fac3f83d5464d0",
+      "size": 72789,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/4d0d2982059554080f58f8f950fac3f83d5464d0"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/X2-Ultra_omnipicker.urdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c03f3f17a236691a23e062d481b214aefcc420c",
+      "size": 57025,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/7c03f3f17a236691a23e062d481b214aefcc420c"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/X2-Ultra_simple_collision.urdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c42771d6148acdacc2458e5f12ada0a17f21053",
+      "size": 42364,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/3c42771d6148acdacc2458e5f12ada0a17f21053"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "56fdb17241ea67c602fa0ff2b86ee24275b7ee95",
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/trees/56fdb17241ea67c602fa0ff2b86ee24275b7ee95"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/agibot.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa04eb6b462d6d168efea51ebab74ae17da54f7c",
+      "size": 488484,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/aa04eb6b462d6d168efea51ebab74ae17da54f7c"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/base_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38c68d5c5afd76e0790de1071bddba2c65222d4a",
+      "size": 9216984,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/38c68d5c5afd76e0790de1071bddba2c65222d4a"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/finger_abad.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec0b5674ca1a1baf54889c9c7250c2f534075bcc",
+      "size": 429184,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/ec0b5674ca1a1baf54889c9c7250c2f534075bcc"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/finger_dip.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f9a6ab4e11249c67bfd3131955209919660fcc3",
+      "size": 1052684,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/0f9a6ab4e11249c67bfd3131955209919660fcc3"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/finger_pip.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fc9497499a836e6434523290f1ce4582a46574e",
+      "size": 498284,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/1fc9497499a836e6434523290f1ce4582a46574e"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/head_pitch_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "972c41bb1d70564f3b4f39bfd1e6ec5a17145471",
+      "size": 3466234,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/972c41bb1d70564f3b4f39bfd1e6ec5a17145471"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/head_yaw_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0398a1749d9fba3a95f65c116b03d93f1cc55fc4",
+      "size": 1395384,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/0398a1749d9fba3a95f65c116b03d93f1cc55fc4"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/imu_in_pelvis_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90a5a34ca127d99ce1512f6c3b82a42b6a856523",
+      "size": 2475334,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/90a5a34ca127d99ce1512f6c3b82a42b6a856523"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/imu_in_torso_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fda228e299bf0b425b6ff371a5f7dc6061fb0bf",
+      "size": 2454884,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/4fda228e299bf0b425b6ff371a5f7dc6061fb0bf"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/l_palm.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9aefc2879046435acc431fba36510faa0dc756a",
+      "size": 3397734,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/e9aefc2879046435acc431fba36510faa0dc756a"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/l_thumb_roll.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d60b112000d84c98d398801d95c6d39f3ae744ec",
+      "size": 1835284,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/d60b112000d84c98d398801d95c6d39f3ae744ec"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/left_ankle_pitch_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b481361a7a317137b7a71d5d754b503fe37eee2a",
+      "size": 876584,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/b481361a7a317137b7a71d5d754b503fe37eee2a"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/left_ankle_roll_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c33c3265accc5c040cc42919beadde068ad3abd",
+      "size": 3763784,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/8c33c3265accc5c040cc42919beadde068ad3abd"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/left_elbow_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c953128cbb043c2ed427d6418e327afb2a085b26",
+      "size": 583584,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/c953128cbb043c2ed427d6418e327afb2a085b26"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/left_hip_pitch_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "673ec0503e25c9f91b38f277a0b953bd1c52e9e1",
+      "size": 2626684,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/673ec0503e25c9f91b38f277a0b953bd1c52e9e1"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/left_hip_roll_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "708c3561558e797d6a8d5c3fc98cfa7a6148d75f",
+      "size": 1360084,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/708c3561558e797d6a8d5c3fc98cfa7a6148d75f"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/left_hip_yaw_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ce1ea59184d4643e645c70f4187f730c291da1e",
+      "size": 1563884,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/7ce1ea59184d4643e645c70f4187f730c291da1e"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/left_knee_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7db7084766e24a3412f454ced7c2d344f349159",
+      "size": 4565084,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/a7db7084766e24a3412f454ced7c2d344f349159"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/left_shoulder_pitch_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c29ae959cb8790f5671048ec370c2188a3d4edc7",
+      "size": 875584,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/c29ae959cb8790f5671048ec370c2188a3d4edc7"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/left_shoulder_roll_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ba567b031ae83f8a1a7f594687bc5bf70f25db2",
+      "size": 1071884,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/9ba567b031ae83f8a1a7f594687bc5bf70f25db2"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/left_shoulder_yaw_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a26d0c6e781880eb92ffbfbc4c870ddb396cdd1",
+      "size": 1897984,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/2a26d0c6e781880eb92ffbfbc4c870ddb396cdd1"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/left_wrist_pitch_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9208588bb0928dea7f5c772a5d83a2254dc316b",
+      "size": 592184,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/a9208588bb0928dea7f5c772a5d83a2254dc316b"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/left_wrist_roll_extend_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8500fcbc8fe473488bad421cca4ad56a402db380",
+      "size": 3180384,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/8500fcbc8fe473488bad421cca4ad56a402db380"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/left_wrist_roll_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a33c4135ada3c32b093c05184ad42c5bcbb02b4",
+      "size": 1882084,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/6a33c4135ada3c32b093c05184ad42c5bcbb02b4"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/left_wrist_roll_link10.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44d37bfc13eaf763848412f818f0d95fbfad18dc",
+      "size": 2881284,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/44d37bfc13eaf763848412f818f0d95fbfad18dc"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/left_wrist_yaw_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3098c2d57e31f9ccbc1d56d120ea640a8a2424db",
+      "size": 1381084,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/3098c2d57e31f9ccbc1d56d120ea640a8a2424db"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/lidar_chest_front_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1efbf4e091a59aa6303176617104a41f10c2765f",
+      "size": 1836384,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/1efbf4e091a59aa6303176617104a41f10c2765f"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/meshes",
+      "mode": "120000",
+      "type": "blob",
+      "sha": "945c9b46d684f08ec84cb316e1dc0061e361f794",
+      "size": 1,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/945c9b46d684f08ec84cb316e1dc0061e361f794"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/narrow1_Link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0bc14c9fa1503f5a0a548e96d8e6fe7938fabde",
+      "size": 591984,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/a0bc14c9fa1503f5a0a548e96d8e6fe7938fabde"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/narrow2_Link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c305ec3816633f8042aa21a05197a0b1d5725dc",
+      "size": 1596384,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/0c305ec3816633f8042aa21a05197a0b1d5725dc"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/narrow3_Link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51019abc8e60fbf3ccd46297e2131836f23e417a",
+      "size": 827184,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/51019abc8e60fbf3ccd46297e2131836f23e417a"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/narrow_loop_Link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06377824621343fa2a1f58a9ab8cea92bb9d3860",
+      "size": 515184,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/06377824621343fa2a1f58a9ab8cea92bb9d3860"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/pelvis.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2976ce7847a495e343668b0fd14d90ac6fe820f7",
+      "size": 2538384,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/2976ce7847a495e343668b0fd14d90ac6fe820f7"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/r_palm.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47e84b0d6e44528e552e2f991bdbeacf65ea4413",
+      "size": 3397784,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/47e84b0d6e44528e552e2f991bdbeacf65ea4413"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/r_thumb_roll.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fda29b161a4ca2d2626b178bb4bdf4073e66ca40",
+      "size": 1214884,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/fda29b161a4ca2d2626b178bb4bdf4073e66ca40"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/rgb_head_center_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "987780971ab728fafc61503c5e1b4258df986d8d",
+      "size": 3446084,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/987780971ab728fafc61503c5e1b4258df986d8d"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/rgb_head_rear_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db68f515098b891833d3823543dc1c31e7bb7f90",
+      "size": 745384,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/db68f515098b891833d3823543dc1c31e7bb7f90"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/rgbd_head_front_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff5a067161c86dec051d5827022526a0fbdc1d45",
+      "size": 2062034,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/ff5a067161c86dec051d5827022526a0fbdc1d45"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/right_ankle_pitch_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bba041b98c8a38abf5f30982fa02ac1dfe3a82ee",
+      "size": 876584,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/bba041b98c8a38abf5f30982fa02ac1dfe3a82ee"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/right_ankle_roll_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ee65a1fe90c3c178b9fae93c6bebb54ba9dce15",
+      "size": 3583084,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/2ee65a1fe90c3c178b9fae93c6bebb54ba9dce15"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/right_elbow_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2b377d53783fb3a00d092940f7e8e7b2442759b",
+      "size": 581584,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/f2b377d53783fb3a00d092940f7e8e7b2442759b"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/right_hip_pitch_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb8cf55f39fe5f374dd9ee0cfb88c082703a0ed7",
+      "size": 2598884,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/cb8cf55f39fe5f374dd9ee0cfb88c082703a0ed7"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/right_hip_roll_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ce5ff8e3b30883985b6a76a982b5b8ac3864feb",
+      "size": 1357484,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/9ce5ff8e3b30883985b6a76a982b5b8ac3864feb"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/right_hip_yaw_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "609437044822731ba00f0ababfc9d543590e4967",
+      "size": 1558984,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/609437044822731ba00f0ababfc9d543590e4967"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/right_knee_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbddece4410d6c8acae3b2e420615149fa440d69",
+      "size": 4281034,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/dbddece4410d6c8acae3b2e420615149fa440d69"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/right_shoulder_pitch_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c05bad2d7314b7f40b1825385875be49c2bfb2c2",
+      "size": 929484,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/c05bad2d7314b7f40b1825385875be49c2bfb2c2"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/right_shoulder_roll_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f0f862bab89aa5dea8ba69b881c9e4387939f29",
+      "size": 1069584,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/6f0f862bab89aa5dea8ba69b881c9e4387939f29"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/right_shoulder_yaw_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f612767bd3c24644b2298035c168dc538c9cf2de",
+      "size": 1979084,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/f612767bd3c24644b2298035c168dc538c9cf2de"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/right_wrist_pitch_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6df72c58cbeff22d159ff648bb912a20b2895ba",
+      "size": 596184,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/f6df72c58cbeff22d159ff648bb912a20b2895ba"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/right_wrist_roll_extend_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28c38b4135742035856ec3800b13005cc0b9b5a4",
+      "size": 3144284,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/28c38b4135742035856ec3800b13005cc0b9b5a4"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/right_wrist_roll_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3022dfd66b5dca5b89679d7e445d79d15d1c358a",
+      "size": 1791184,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/3022dfd66b5dca5b89679d7e445d79d15d1c358a"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/right_wrist_roll_link2.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1828854ebc3fbe2df7a49ab81bc54b14cc944d33",
+      "size": 2824684,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/1828854ebc3fbe2df7a49ab81bc54b14cc944d33"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/right_wrist_yaw_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a804414375834143885987ff60d9690d8c150ed8",
+      "size": 1384484,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/a804414375834143885987ff60d9690d8c150ed8"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/stereo_head_front_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e997d1166b4e25b19175785f61b67f18722b0184",
+      "size": 6576684,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/e997d1166b4e25b19175785f61b67f18722b0184"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/thumb_abad.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6065bcc0dd921d39f8cc7a26ad9186fa8871d82",
+      "size": 453584,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/e6065bcc0dd921d39f8cc7a26ad9186fa8871d82"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/thumb_dip.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a254a2bbed9abadd20d8834e2d6b06f2e1eaa71e",
+      "size": 513584,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/a254a2bbed9abadd20d8834e2d6b06f2e1eaa71e"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/thumb_mcp.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32bfca6bda8ba2589fd559904e35bce86a829815",
+      "size": 948784,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/32bfca6bda8ba2589fd559904e35bce86a829815"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/thumb_pip.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a9cedb84b48e614b70a663491061dc2d5c13884",
+      "size": 274784,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/9a9cedb84b48e614b70a663491061dc2d5c13884"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/torso_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "061a861cb825e4b5d08e9659032c631dc1da47ed",
+      "size": 2888934,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/061a861cb825e4b5d08e9659032c631dc1da47ed"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/torso_lite_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d010e39315caeec7158e64e9e6e23fa3eb4ded2c",
+      "size": 2552334,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/d010e39315caeec7158e64e9e6e23fa3eb4ded2c"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/waist_pitch_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b757ca4a54c003d7232e21c975c4e4234c63d5a2",
+      "size": 1004684,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/b757ca4a54c003d7232e21c975c4e4234c63d5a2"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/waist_yaw_link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29647fdb2fbca4e6301b3ac9311603746e82190d",
+      "size": 1611484,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/29647fdb2fbca4e6301b3ac9311603746e82190d"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/wide1_Link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2afe36d3b4dc132a7636f2d999bde37d7c53949",
+      "size": 591984,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/b2afe36d3b4dc132a7636f2d999bde37d7c53949"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/wide2_Link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f58cc5ca12480a85b776d0680f417c63123831d",
+      "size": 1596384,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/3f58cc5ca12480a85b776d0680f417c63123831d"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/wide3_Link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af9de69a53036277c47fa52972b4ee4df4f26e72",
+      "size": 1411884,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/af9de69a53036277c47fa52972b4ee4df4f26e72"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/meshes/wide_loop_Link.stl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ab9e86319becd1e6bb32af2dd476e036ec16c94",
+      "size": 435484,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/3ab9e86319becd1e6bb32af2dd476e036ec16c94"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/scene.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "460afcd5404816b42b6b7457c9a23be0c2e9c0ef",
+      "size": 810,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/460afcd5404816b42b6b7457c9a23be0c2e9c0ef"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/visual",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b13dcf9a1592fb3444b0f692f8479eb1ae1b3d70",
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/trees/b13dcf9a1592fb3444b0f692f8479eb1ae1b3d70"
+    },
+    {
+      "path": "X2_URDF-v1.4.0/visual/x2_ultra_new_version.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "801a345b486cf66618c890c4977a092c3edc90eb",
+      "size": 672136,
+      "url": "https://api.github.com/repos/AgibotTech/agibot_x2_urdf/git/blobs/801a345b486cf66618c890c4977a092c3edc90eb"
+    }
+  ],
+  "truncated": false
+}

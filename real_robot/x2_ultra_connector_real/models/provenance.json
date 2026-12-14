@@ -1,0 +1,10 @@
+{
+  "source_archive": "C:\\Users\\xlqyyds\\Downloads\\X2_URDF-v1.3.0.zip",
+  "source_member": "X2_URDF-v1.3.0/x2_ultra.urdf",
+  "model_sha256": "f84fcd22187d7f3d9730f36b06b39e49fb6a59cd8b1d26bcb5a817dfd300b40a",
+  "robot_model": "X2 Ultra (original flagship, not Ultra -N)",
+  "reference": "https://github.com/AgibotTech/agibot_x2_urdf",
+  "firmware_compatibility_verified": false,
+  "scope": "Local kinematics only; no meshes, drivers or vendor executables loaded",
+  "tcp_calibrated": false
+}

@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="x2_ultra_omnipicker"><disable_collisions link1="left_wrist_yaw_link" link2="left_wrist_roll_link" reason="Adjacent" /><disable_collisions link1="right_wrist_yaw_link" link2="right_wrist_roll_link" reason="Adjacent" /></robot>

@@ -1,0 +1,324 @@
+"""Build a standalone sharing copy, without modifying the running project.
+
+This exporter is deliberately not included in its own output.
+"""
+import ast
+import argparse
+import json
+from pathlib import Path
+import re
+import shutil
+import xml.etree.ElementTree as ET
+
+
+SOURCE = Path(__file__).resolve().parents[1]
+OUTPUT = Path.home() / "Desktop" / "x2_control_source"
+
+
+def write(relative, text):
+    target = OUTPUT / relative
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8", newline="\n")
+
+
+def write_json(relative, value):
+    write(relative, json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+
+
+def main():
+    global OUTPUT
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,default=OUTPUT)
+    OUTPUT=parser.parse_args().output.resolve()
+    if OUTPUT.exists() or OUTPUT.with_suffix(".zip").exists():
+        raise FileExistsError("Refusing to overwrite an existing release: " + str(OUTPUT))
+
+    node_source = (SOURCE / "x2_kinematics/aimdk_bridge/node.py").read_text(encoding="utf-8")
+    serializer = next(item for item in ast.parse(node_source).body
+                      if isinstance(item, ast.FunctionDef) and item.name == "diagnostic_json")
+    serializer_source = ('"""JSON serialization for panel diagnostics."""\n'
+                         'import json\nimport math\n\n\n' +
+                         ast.get_source_segment(node_source, serializer) + "\n")
+    queue = ["x2_kinematics.aimdk_bridge.dashboard", "x2_kinematics",
+             "x2_kinematics.aimdk_bridge"]
+    copied = set()
+    while queue:
+        name = queue.pop()
+        if name in copied:
+            continue
+        relative = Path(*name.split(".")).with_suffix(".py")
+        source_file = SOURCE / relative
+        is_package = False
+        if name.endswith(".serialization"):
+            text = serializer_source
+        else:
+            if not source_file.is_file():
+                relative = Path(*name.split(".")) / "__init__.py"
+                source_file = SOURCE / relative
+                is_package = True
+            if not source_file.is_file():
+                raise FileNotFoundError("Missing local module: " + name)
+            text = source_file.read_text(encoding="utf-8")
+
+        # Keep only the shared serializer, rather than the unused legacy CLI.
+        if name.endswith(".dashboard"):
+            text = text.replace("from .node import diagnostic_json", "from .serialization import diagnostic_json")
+            old = ('    live_config=ROOT/"configs/aimdk_panel_live.json"\n'
+                   '    parser.add_argument("--config", type=Path, default=live_config if live_config.exists() else ROOT/"configs/aimdk_1_1_5.json")')
+            new = '    parser.add_argument("--config", type=Path, default=ROOT/"configs/robot.json")'
+            if old not in text:
+                raise ValueError("Dashboard configuration layout changed; review exporter")
+            text = text.replace(old, new)
+        if name.endswith(".model_config"):
+            text = text.replace('    path = (ROOT/selection[key]).resolve()',
+                                '    if key not in selection:\n'
+                                '        raise ValueError("This sharing copy contains a dynamics-only URDF; no collision model is bundled")\n'
+                                '    path = (ROOT/selection[key]).resolve()')
+        text = text.replace('"xlq_joint_web_panel"', '"x2_joint_web_panel"')
+        text = text.replace('"xlq_arm_command"', '"x2_arm_command"')
+        text = text.replace("'xlq-wrench-diagnostics'", "'x2-wrench-diagnostics'")
+        write(relative, text)
+        copied.add(name)
+
+        package = name if is_package else name.rsplit(".", 1)[0]
+        for item in ast.walk(ast.parse(text)):
+            if isinstance(item, ast.ImportFrom) and item.level:
+                parts = package.split(".")
+                base = ".".join(parts[:len(parts)-item.level+1])
+                if item.module:
+                    queue.append(base + "." + item.module)
+                else:
+                    queue.extend(base + "." + alias.name for alias in item.names)
+            elif isinstance(item, ast.Import):
+                queue.extend(alias.name for alias in item.names if alias.name.startswith("x2_kinematics"))
+
+    for asset in ("index.html", "app.js", "camera.js", "styles.css"):
+        relative = Path("x2_kinematics/aimdk_bridge/panel_assets") / asset
+        write(relative, (SOURCE / relative).read_text(encoding="utf-8"))
+
+    # Inertias, joint origins, limits and frames are retained exactly. No meshes
+    # are needed by buildModelFromXML or by the 2-D web panel.
+    model_source = SOURCE / "models/x2_ultra_omnipicker/x2_ultra_omnipicker.urdf"
+    robot = ET.fromstring(model_source.read_text(encoding="utf-8"))
+    for parent in robot.iter():
+        for child in list(parent):
+            if child.tag in ("visual", "collision", "material", "mujoco", "gazebo"):
+                parent.remove(child)
+    ET.indent(robot, space="  ")
+    write("models/x2_ultra_omnipicker_dynamics.urdf",
+          '<?xml version="1.0" encoding="utf-8"?>\n'
+          '<!-- Sharing copy: visual and collision geometry omitted; dynamics retained. -->\n' +
+          "\n".join(line.rstrip() for line in ET.tostring(robot, encoding="unicode").splitlines()) + "\n")
+    shutil.copyfile(model_source.parent / "LICENSE", OUTPUT / "models/LICENSE")
+    notice = (model_source.parent / "NOTICE.txt").read_text(encoding="utf-8")
+    write("models/NOTICE.txt", notice.rstrip() + "\n\n" +
+          "Upstream: https://github.com/AgibotTech/agibot_x2_urdf\n"
+          "OmniPicker donor: X2_URDF-v1.4.0/X2-Ultra_omnipicker.urdf\n"
+          "Donor commit: 575cc6b988f976c23550e0db85aa1e5475d3652d\n"
+          "Arm source: vendor X2_URDF-v1.3.0; arm joints retained.\n"
+          "Sharing-copy modification: all visual/collision geometry removed.\n"
+          "Joint, frame and inertial parameters are unchanged from the local derived model.\n"
+          "Gripper joints are fixed at the nominal vendor pose for dynamics.\n"
+          "Terminal inertia is nominal and has not been identified on hardware.\n"
+          "The real grippers are controlled separately through the HAL hand interface.\n")
+
+    write_json("configs/active_robot_model.json", {
+        "name": "X2 Ultra + OmniPicker (dynamics only)",
+        "dynamics_urdf": "models/x2_ultra_omnipicker_dynamics.urdf",
+        "flange_sensor_config": "configs/virtual_flange_sensor.json",
+        "terminal_inertia_identified": False,
+        "grasp_tcp_calibrated": False,
+        "finger_pose": "vendor zero-angle fixed snapshot"
+    })
+    cfg = json.loads((SOURCE / "configs/aimdk_1_1_5.json").read_text(encoding="utf-8"))
+    cfg["output_namespace"] = "/x2/control"
+    cfg["base_assumption"] = "supported quasi-static pelvis; IMU gravity correction; base/waist acceleration dynamics not modeled"
+    write_json("configs/robot.json", cfg)
+    write_json("configs/joint_panel.json", json.loads((SOURCE / "configs/joint_panel.json").read_text(encoding="utf-8")))
+    flange = json.loads((SOURCE / "configs/virtual_flange_sensor.json").read_text(encoding="utf-8"))
+    flange.pop("assembly_compatibility_confirmed_by_user", None)
+    write_json("configs/virtual_flange_sensor.json", flange)
+
+    write("environment.yml", """name: x2-control
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pinocchio=4.1.0
+  - numpy=2.2.6
+  - scipy=1.15.2
+  - pillow>=10
+# Robot backend additionally uses the matching vendor ROS2/SDK environment.
+""")
+    write("run_panel.sh", """#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+export OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+exec python -u -m x2_kinematics.aimdk_bridge.dashboard "$@"
+""")
+    write("connect_panel.ps1", """param(
+    [Parameter(Mandatory = $true)][string]$RobotHost,
+    [ValidateRange(1024, 65535)][int]$Port = 8765
+)
+$ErrorActionPreference = 'Stop'
+Write-Host "After SSH connects, open http://127.0.0.1:$Port/ in your browser."
+& ssh -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=10 -L "127.0.0.1:${Port}:127.0.0.1:${Port}" $RobotHost
+exit $LASTEXITCODE
+""")
+    write(".gitignore", "__pycache__/\n*.py[cod]\n.venv/\n.env\nlogs/\ncaptures/\n*.log\n*.jsonl\n")
+    write("README.md", """# X2 Ultra 双臂网页控制源码
+
+适用对象：X2 Ultra、原厂 OmniPicker 及转接件，AimDK 1.1.5 接口。
+此副本整理自现有控制工程，保留 Python 源码、网页资源、配置及动力学模型。
+
+## 包含功能
+
+- 双臂 14 关节滑条、每关节 Kp/Kd 调节、当前角度同步、位置保持。
+- 左右 OmniPicker 独立开合及力度滑条，0% 闭合、100% 张开。
+- 关节位置 PD + 附加重力矩；IMU 修正骨盆倾斜时的重力方向。
+- 根据关节反馈估计双臂末端六维力，输出到各自配置的法兰传感器坐标系。
+- 无需机器人即可运行的数值演示后端。
+- 可切换的笛卡尔阻抗数值控制：各臂六维偏移、末端 K/D、重力与关节阻尼。
+- 不接管也实时显示双臂法兰 XYZ、RPY、四元数，以及当前/目标位姿；过期数据明确标记。
+
+## 先在电脑上打开演示
+
+在本目录打开终端，使用 Conda 或兼容工具创建环境：
+
+```bash
+conda env create -f environment.yml
+conda activate x2-control
+python -m x2_kinematics.aimdk_bridge.dashboard --backend demo --mode web
+```
+
+浏览器打开 http://127.0.0.1:8765/ 。演示运行在本机，不连接机器人。
+这是 Pinocchio 数值演示，不包含三维渲染或接触装配仿真。
+
+## 网页调参和模式切换
+
+- 关节模式：修改每个关节 Kp/Kd，点击“应用 14 关节 PD”。正在运行时平滑过渡，
+  不会因编辑输入框而立即改变命令。界面分别显示设定值和当前命令。
+- 夹爪：分别设置左右开度和力度，点击“发送开度与力度”；开启实时下发后拖动生效。
+  力度对应 SDK 的归一化 `effort` 上限，范围 0～100%，没有标定为实际 N·m。
+- 笛卡尔：先点击保持，再选择“笛卡尔阻抗”，点击启动。
+  启动时捕获当前法兰参考，ΔXYZ 和旋转向量 ΔRxRyRz 都在该初始法兰局部系下定义。
+  平移单位 mm，旋转单位 °；目标经过平移、旋转限速。
+- 接管前目标预览跟随当前反馈；启动时实际位姿就是初始目标。
+  运行中可点击“以当前实际位姿为新起点”，重新捕获当前反馈，增量归零并平滑接续力矩。
+  实时位姿采用 torso_link 下的配置法兰原点，XYZ 以 mm、RPY 以 ° 显示；
+  R = Rz(Yaw) Ry(Pitch) Rx(Roll)，四元数顺序 xyzw。位姿显示独立于运动和估力是否已启动。
+- 各臂六轴 K/D 可以分别设置；平移刚度单位 N/m，旋转刚度单位 N·m/rad，
+  对应阻尼单位 N·s/m 和 N·m·s/rad。
+- 拖拽：启动笛卡尔控制后打开独立的“双臂拖拽”开关，保留重力补偿和关节阻尼。
+  关闭时以当前实际法兰位姿建立新目标、偏移归零，平滑恢复阻抗，不拉回旧目标。
+- `panel_base_motion_guard_enabled=false` 时，骨盆运动指标只显示，不再触发退出或等待静止。
+  IMU 数值、姿态范围与新鲜度仍检查；运动中的估力只作诊断，不包含完整基座动力学补偿。
+- 网页调参只对当前运行进程生效；重启默认值来自 `configs/joint_panel.json`。
+
+笛卡尔控制使用 `Jᵀ` 将末端弹簧与阻尼作用映射成关节力矩，SDK 关节 Kp=0，
+附加力矩只加一次重力，并保留单独的关节阻尼。它不使用估计外力作为闭环反馈。
+源码副本默认 `panel_cartesian_robot_enabled=false`；接收者按自己的硬件配置启用。本次拖拽与骨盆运动不拦截改动仅完成本地验证，尚未部署。
+普通保持会捕获并维持当前末端；笛卡尔故障回退撤除任务力矩，只保留重力与关节阻尼，
+不能把这种回退理解为可靠的位置锁定或硬件急停。
+
+## 在机器人上运行
+
+将整个文件夹复制到自己的机器人开发目录或容器。
+先加载与机器人版本匹配的 ROS2 / AimDK 环境，再激活上述 Python 环境。
+该终端中需能同时导入 `pinocchio`、`rclpy`、`aimdk_msgs` 和 `sensor_msgs`。
+ROS2 和厂家 SDK 不包含在此副本内；Python 小版本、DDS 域及库路径须与厂家的环境匹配。
+
+先启动只读显示：
+
+```bash
+bash run_panel.sh --backend robot --mode observe
+```
+
+需要网页控制时，按接收者的硬件核对 `configs/robot.json`：
+`actual_onboard_sdk_verified`、`base_assumption_confirmed`、
+`effort_feedback_semantics_confirmed` 三项默认均为 `false`，
+对应条件核实后设为 `true`，再启动：
+
+```bash
+bash run_panel.sh --backend robot --mode web
+```
+
+打开网页后，点击启动控制，关节目标从当前反馈角度开始。
+启动后端本身不会自动接管手臂或开合夹爪。
+接管前由操作者确认原控制器已交还双臂控制，避免多个程序同时下发指令。
+
+在 Windows 电脑另开 PowerShell，建立 SSH 转发；将占位内容换成自己的连接信息：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\\connect_panel.ps1 -RobotHost "用户名@机器人IP"
+```
+
+保持该终端打开，在电脑浏览器访问 http://127.0.0.1:8765/ 。
+后端绑定机器人回环地址，需使用 SSH 转发；修改端口时两端需一致。
+
+## 配置与源码位置
+
+| 路径 | 内容 |
+| --- | --- |
+| `configs/robot.json` | SDK 话题、重力补偿及机器人参数 |
+| `configs/joint_panel.json` | PD、指令频率、速度、IMU 和夹爪驱动参数 |
+| `configs/virtual_flange_sensor.json` | 左右腕部到虚拟传感器的变换与力的符号 |
+| `configs/active_robot_model.json` | 动力学模型选择 |
+| `x2_kinematics/aimdk_bridge/dashboard.py` | 网页服务、反馈、控制和演示入口 |
+| `x2_kinematics/aimdk_bridge/panel_assets/` | HTML / CSS / JavaScript |
+| `x2_kinematics/aimdk_bridge/dynamics.py` | 含当前腰部角度的重力、动力学与雅可比 |
+| `x2_kinematics/aimdk_bridge/gripper.py` | OmniPicker HAL 读写 |
+| `x2_kinematics/aimdk_bridge/cartesian_panel_control.py` | 笛卡尔网页控制、目标限速与模式状态 |
+| `x2_kinematics/cartesian_impedance.py` | 雅可比转置末端弹簧、阻尼与零空间力矩 |
+| `x2_kinematics/aimdk_bridge/async_wrench.py` | 独立估力进程 |
+| `x2_kinematics/dual_wrench.py`、`flange_sensor.py` | 关节力矩残差估力与坐标变换 |
+
+`Fx/Fy/Fz` 单位 N，`Mx/My/Mz` 单位 N·m；坐标原点和轴向由左右
+`wrist_from_sensor` 配置决定，默认采用名义 OmniPicker 安装变换。
+它们随各自末端运动，不是躯干固定坐标轴。末端到训练传感器的实际变换、符号和零偏需另行对齐。
+
+当前估力依赖准静态受支撑骨盆、近似静止腰部及正确的关节力矩反馈语义。
+IMU 用于修正重力方向，不包含悬挂大幅摆动的基座加速度动力学。
+估计值受模型、摩擦和姿态可观测性影响，尚不能作为已验证的真实六维传感器替代输入。
+
+模型保留关节、坐标变换、质量和惯量，移除了显示网格及碰撞几何，
+不提供避碰或三维可视化；手指在动力学模型中固定，实机夹爪另经 HAL 控制。
+模型由厂家不同版本资源组合修改，末端惯量未进行实机辨识；来源及许可见 `models/NOTICE.txt`、`models/LICENSE`。
+
+此副本不含完整 SDK、依赖环境、日志、历史实验、测试报告、截图、个人 IP、账号或凭据。
+""")
+
+    with (OUTPUT / "README.md").open("a", encoding="utf-8") as stream:
+        stream.write('\n\n## RGB-D 预览与 RGB 单帧采集\n\n点击“开启预览”后，网页显示头部 RGB-D 的彩色图和深度伪彩色预览；无需启动手臂控制，只读模式也能使用。模拟后端显示带明确水印的测试画面，不代表真实相机已联通。相机在独立进程中订阅和编码，停止预览会退出本项目的相机进程，不操作硬件相机开关。\n\n点击“采集当前 RGB 帧”会保存正在显示的那一帧彩色图，并请求浏览器下载到电脑。运行后端同时留存在 `captures/rgb/`，文件名带北京时间及唯一帧编号。实际电脑下载位置由浏览器决定；也可点击结果中的“重新下载此图”。**不保存深度图，不保存整段视频，不改动原图分辨率、颜色或方向。** 显示帧若已移出缓存会明确报错，不会替换成最新帧。采集目录已加入 Git 忽略规则。可用 `--capture-dir` 指定后端采集目录。\n\nRGB 和深度分别显示各自收到的帧，不表示两路已同步或像素已对齐。深度仅用于伪彩色预览；`16UC1` 按毫米、`32FC1` 按米解释，黑色表示无效深度。预览量程默认 0.15–2 m，频率上限默认 8 Hz，受实际发布频率和网络影响。图片过期或连接断开时标记为过期并禁用采集。\n\n官方接入参考：[相机推流示例](https://x2-aimdk.agibot.com/zh-cn/latest/example/Python.html)。默认订阅 `/aima/hal/sensor/rgbd_head_front/rgb_image/compressed` 与 `/aima/hal/sensor/rgbd_head_front/depth_image`。可在网页配置中通过 `panel_camera_rgb_topic`、`panel_camera_depth_topic` 修改。图像处理依赖 Pillow；ROS 类型来自配套 SDK 环境。本次仅本地开发和模拟测试，未部署到机器人，实机话题、编码及实际性能仍需开机后验证。\n')
+
+    with (OUTPUT / "README.md").open("a", encoding="utf-8") as stream:
+        stream.write('\n\nRGB 保存位置：网页增加“RGB 默认保存位置”栏。支持 File System Access API 的 Edge / Chrome 可点击“选择文件夹”，首次选择并授权后，连续采集直接写入该电脑文件夹，不再逐张弹出另存为；不会修改全局浏览器下载设置。网页通过 IndexedDB 记住目录句柄，不保存或猜测电脑绝对路径。重新打开时可能要重新授权一次，目录仍保持所选位置。可点击“改用浏览器下载”清除选择。当前浏览器不支持时明确提示使用 Edge / Chrome，并保留原下载方式。目录拒绝授权、写入失败或同名文件已存在时不会误报保存成功；后端已采集的图仍有下载链接。\n')
+
+    # Optional PC-only visual preview; no weights or heavyweight runtime bundled.
+    relative = Path("x2_kinematics/aimdk_bridge/yolo_preview.py")
+    write(relative, (SOURCE / relative).read_text(encoding="utf-8"))
+    for name in ("index.html", "app.js", "styles.css"):
+        relative = Path("x2_kinematics/aimdk_bridge/yolo_assets") / name
+        write(relative, (SOURCE / relative).read_text(encoding="utf-8"))
+    write("start_yolo_preview.ps1", 'param(\n    [string]$Model = "",\n    [string]$Python = "",\n    [string]$CameraUrl = \'http://127.0.0.1:8765\',\n    [ValidateRange(1024,65535)][int]$Port = 8774\n)\n$ErrorActionPreference=\'Stop\'\nif (-not $Python) { throw \'Specify -Python using your YOLO environment.\' }\nif (-not $Model) { throw \'Specify -Model using your trained weights.\' }\nif (-not (Test-Path -LiteralPath $Python)) { throw \'Specify -Python using your YOLO environment.\' }\nif (-not (Test-Path -LiteralPath $Model)) { throw \'Specify -Model using the trained best.pt file.\' }\n$env:PYTHONUTF8=\'1\'\nPush-Location -LiteralPath $PSScriptRoot\ntry { & $Python -B -u -m x2_kinematics.aimdk_bridge.yolo_preview --model $Model --camera-url $CameraUrl --port $Port }\nfinally { Pop-Location }\n')
+    with (OUTPUT / "README.md").open("a", encoding="utf-8") as stream:
+        stream.write('\n\n## YOLO 电脑视觉预览\n\n新增独立视觉调试页 `http://127.0.0.1:8774/`，原控制页的 RGB-D 栏提供“YOLO 检测页”入口。先建立原控制网页的 SSH 转发并开启相机预览，再在电脑启动检测服务。电脑读取 `/api/camera/state` 及对应帧图像，在电脑 GPU 推理，不修改机器人环境、不提供任何机器人控制接口。\n\n使用可运行 Ultralytics 的 Python 环境：`start_yolo_preview.ps1 -Python <YOLO环境的python.exe> -Model <训练模型best.pt>`。默认读取 `http://127.0.0.1:8765`，可用 `-CameraUrl`、`-Port` 调整。原始图与预测图严格使用同一帧；处理繁忙时取最新帧，不积压图像。界面提供置信度阈值、分割掩码开关、推理耗时、取帧至结果耗时及像素框/轮廓。保存按钮把当前原图、检测图和预测 JSON 一起保存到运行目录的 `reports/yolo_preview/`。\n\nYOLO 依赖是可选项，不加入机械臂的 Pinocchio/SDK 环境。该源码副本不包含个人训练权重或训练数据。当前实现验证过 Ultralytics 8.4.177、YOLO26 实例分割，接收者需使用与自己权重匹配的环境。二维检测/分割结果没有自动变成抓取位姿，也没有用来驱动机械臂；后续使用 RGB-D 时还需核对图像配准、相机内外参及机器人坐标变换。\n')
+
+    # Fail closed if future source changes would accidentally disclose local
+    # credentials, host paths, or stale development-machine references.
+    private = re.compile(r"xlqyyds|192\.168\.31\.149|10\.0\.1\.41|/home/agi|/home/dev|/workspace|(?<![A-Za-z])[A-Za-z]:[\\/]|(?:password|passwd)\s*[:=]\s*['\"]", re.I)
+    files = sorted(p for p in OUTPUT.rglob("*") if p.is_file())
+    for path in files:
+        if private.search(path.read_text(encoding="utf-8")):
+            raise ValueError("Private reference in release file: " + str(path.relative_to(OUTPUT)))
+        if path.suffix == ".py":
+            compile(path.read_text(encoding="utf-8"), str(path), "exec")
+    print(json.dumps({"folder": str(OUTPUT), "files": len(files),
+                      "source_bytes": sum(p.stat().st_size for p in files),
+                      "python_modules": len(copied)}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

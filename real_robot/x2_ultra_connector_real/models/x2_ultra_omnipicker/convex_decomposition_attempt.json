@@ -1,0 +1,7 @@
+{
+  "status": "stopped_before_completion",
+  "reason": "Optional detailed decomposition too costly for the local interface validation; not used as evidence.",
+  "tool": "CoACD 1.0.14",
+  "threshold_m": 0.001,
+  "collision_approximation_is_not_verified": true
+}

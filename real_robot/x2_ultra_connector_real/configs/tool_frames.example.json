@@ -1,0 +1,6 @@
+{
+  "description": "Identity examples only. Replace with measured wrist-roll-link to actual OmniPicker TCP transforms. Translation is in metres.",
+  "calibrated": false,
+  "left": {"tip_from_tcp": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]},
+  "right": {"tip_from_tcp": [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]}
+}

@@ -1,0 +1,122 @@
+{
+  "status": "USER_SELECTED_ASSEMBLY",
+  "real_robot_model_ready": false,
+  "user_hardware": "X2 Ultra (not -N), original OmniPicker and adaptor",
+  "arm_source": "local vendor X2_URDF-v1.3.0; all arm joints unchanged",
+  "donor_repository": "https://github.com/AgibotTech/agibot_x2_urdf",
+  "donor_commit": "575cc6b988f976c23550e0db85aa1e5475d3652d",
+  "donor_urdf": "models\\vendor_agibot_x2\\X2_URDF-v1.4.0\\X2-Ultra_omnipicker.urdf",
+  "donor_urdf_sha256": "35d228c9e7da2d38846e91940365becf461e83bcc44062db659bdfd3e23c0d4d",
+  "compatibility_assumptions": [
+    "1.4 terminal wrist extension inertia/geometry used on 1.3 wrist frame",
+    "1.4 original mounting transforms used for old-X2 adaptor",
+    "all gripper joints frozen at vendor zero angle"
+  ],
+  "required_before_real_use": [
+    "verify original-X2 bare wrist/adaptor inertia and geometry",
+    "verify left/right original mounting transforms",
+    "calibrate actual finger/tool TCP and workpiece payload",
+    "implement measured gripper opening if fingers move"
+  ],
+  "changes": [
+    "removed original terminal link geometry AND inertia before replacement",
+    "right donor wrist collision changed to extension visual mesh",
+    "base housing collision copied from source visual geometry",
+    "gripper joints made fixed at zero; no opening controller"
+  ],
+  "removed_terminal_inertial_xml": {
+    "left": "<inertial>\n      <origin xyz=\"0.002935 -0.001499 -0.083026\" rpy=\"0 0 0\" />\n      <mass value=\"0.30304\" />\n      <inertia ixx=\"0.002667\" ixy=\"-2.8e-05\" ixz=\"-0.000106\" iyy=\"0.002772\" iyz=\"4.9e-05\" izz=\"0.000211\" />\n    </inertial>\n    ",
+    "right": "<inertial>\n      <origin xyz=\"0.003056 0.00138 -0.082799\" rpy=\"0 0 0\" />\n      <mass value=\"0.303847\" />\n      <inertia ixx=\"0.002666\" ixy=\"2.8e-05\" ixz=\"-0.000112\" iyy=\"0.002772\" iyz=\"-4.6e-05\" izz=\"0.000212\" />\n    </inertial>\n    "
+  },
+  "donor_terminal_inertial_xml": {
+    "left": "<inertial>\n      <origin xyz=\" -0.00191378 -0.00010270 -0.03431117\" rpy=\"0 0 0\" />\n      <mass value=\"0.107\" />\n      <inertia ixx=\" 0.00007581\" ixy=\"-0.00000015\" ixz=\" 0.00000420\" iyy=\"  0.00014082\" iyz=\" -0.00000027\" izz=\"0.00008760\" />\n    </inertial>\n    ",
+    "right": "<inertial>\n      <origin xyz=\" -0.00165168 0.00009437  -0.03438670\" rpy=\"0 0 0\" />\n      <mass value=\"0.107\" />\n      <inertia ixx=\"0.00007557\" ixy=\"  0.00000016\" ixz=\" 0.00000424\" iyy=\" 0.00014016\" iyz=\"  0.00000025\" izz=\"   0.00008717\" />\n    </inertial>\n    "
+  },
+  "gripper_only_mass_kg": {
+    "left": 0.41689308,
+    "right": 0.41689308
+  },
+  "wrist_from_tool_mount": {
+    "left": [
+      [
+        -0.9999987317275396,
+        0.0015926508965689952,
+        2.5365433123939997e-06,
+        0.00259
+      ],
+      [
+        0.0015926529164868284,
+        0.9999974634566877,
+        0.0015926508965689952,
+        0.00035
+      ],
+      [
+        0.0,
+        0.0015926529164868284,
+        -0.9999987317275396,
+        -0.062
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.00196
+      ],
+      [
+        0.0,
+        -0.9999987317275396,
+        -0.0015926529164868282,
+        0.00035
+      ],
+      [
+        0.0,
+        0.0015926529164868282,
+        -0.9999987317275396,
+        -0.062
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "grasp_tcp_calibrated": false,
+  "asset_sha256": {
+    "op1_left_wrist_roll_extend_link.stl": "f379d912d341e6224ec16a62ec9a3c21621e43b6aae1bec0ba93e9a947d7507f",
+    "op1_right_wrist_roll_extend_link.stl": "94c4c7b32306504e74efa3934a473be54c601a8e61c68476b0ef78fc397657de",
+    "op1_base_link.stl": "ca4911f4e84a6d850bafab3b35f8e7fb6db32eb3bd36165079de3d1342ff8e4a",
+    "op1_narrow1_Link.stl": "82a707fe539d02f571e075a06c59b6846567ce61d741285b0f86f2d934cabb99",
+    "op1_narrow2_Link.stl": "e113852a3859903e3be17ecb4b27809a5c5da8d73002157844b132abe7e3a17f",
+    "op1_narrow3_Link.stl": "0fb55604e97d18c9545567e082e071746a968f624a0aa31ece3a0cc4fc1217b0",
+    "op1_narrow_loop_Link.stl": "63b895ff646b799c303c41c924ea4c77cf00f9c5d357e2fb4f6761c649237b17",
+    "op1_wide1_Link.stl": "c858476345282813a6311bd0501787f15431f58daf638ce4381d241250c98075",
+    "op1_wide2_Link.stl": "fd388efb484bb85ba2ce1cb9e3fd3a57953f3eb9bffe1e23ed0c6d53a71e014f",
+    "op1_wide3_Link.stl": "a06d0c7e16ddd06e28a8e75c5a27c2e5fa025c00b79d973983f389cd08a380fb",
+    "op1_wide_loop_Link.stl": "31aa42a993b3364e16efa657700ffe621eeaa5994d415bbe1b77f0687419b2b8"
+  },
+  "original_sha256": {
+    "x2_ultra.urdf": "f84fcd22187d7f3d9730f36b06b39e49fb6a59cd8b1d26bcb5a817dfd300b40a",
+    "x2_ultra_simple_collision.urdf": "6babef562775510894e7fd52e87c8162278283bec66f31a98d173d997c779b84"
+  },
+  "compatibility_basis": "User confirms original OmniPicker/shared assembly for Ultra and Ultra-N and authorizes replacement",
+  "application_model_activated": true,
+  "hardware_validated": false,
+  "terminal_inertia_basis": "vendor 1.4 extension as selected assembly approximation; no real inertia identification",
+  "collision_method": "unchanged meshes with two explicit internal wrist housing exclusions; no global collision disable",
+  "collision_policy": "collision_policy.json",
+  "generated_urdf_sha256": {
+    "x2_ultra_omnipicker.urdf": "5d3d5fd02a47c28efea92d9a5ab11881173f71f29ee530660bb8c0b4d7d652a9",
+    "x2_ultra_omnipicker_simple_collision.urdf": "d85a68daacdb848b2c1a5c991011e7c0d572ea791b56407503e6ab62398f5204"
+  },
+  "local_validation_passed": true
+}

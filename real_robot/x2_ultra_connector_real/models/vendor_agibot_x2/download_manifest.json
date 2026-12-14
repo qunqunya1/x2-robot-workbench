@@ -1,0 +1,54 @@
+{
+  "repository": "https://github.com/AgibotTech/agibot_x2_urdf",
+  "commit": "575cc6b988f976c23550e0db85aa1e5475d3652d",
+  "files": {
+    "X2_URDF-v1.4.0/meshes/base_link.stl": {
+      "bytes": 9216984,
+      "sha256": "ca4911f4e84a6d850bafab3b35f8e7fb6db32eb3bd36165079de3d1342ff8e4a"
+    },
+    "X2_URDF-v1.4.0/meshes/left_wrist_roll_extend_link.stl": {
+      "bytes": 3180384,
+      "sha256": "f379d912d341e6224ec16a62ec9a3c21621e43b6aae1bec0ba93e9a947d7507f"
+    },
+    "X2_URDF-v1.4.0/meshes/narrow1_Link.stl": {
+      "bytes": 591984,
+      "sha256": "82a707fe539d02f571e075a06c59b6846567ce61d741285b0f86f2d934cabb99"
+    },
+    "X2_URDF-v1.4.0/meshes/narrow2_Link.stl": {
+      "bytes": 1596384,
+      "sha256": "e113852a3859903e3be17ecb4b27809a5c5da8d73002157844b132abe7e3a17f"
+    },
+    "X2_URDF-v1.4.0/meshes/narrow3_Link.stl": {
+      "bytes": 827184,
+      "sha256": "0fb55604e97d18c9545567e082e071746a968f624a0aa31ece3a0cc4fc1217b0"
+    },
+    "X2_URDF-v1.4.0/meshes/narrow_loop_Link.stl": {
+      "bytes": 515184,
+      "sha256": "63b895ff646b799c303c41c924ea4c77cf00f9c5d357e2fb4f6761c649237b17"
+    },
+    "X2_URDF-v1.4.0/meshes/right_wrist_roll_extend_link.stl": {
+      "bytes": 3144284,
+      "sha256": "94c4c7b32306504e74efa3934a473be54c601a8e61c68476b0ef78fc397657de"
+    },
+    "X2_URDF-v1.4.0/meshes/right_wrist_roll_link.stl": {
+      "bytes": 1791184,
+      "sha256": "f6ed0a2a01407c6f314b6b2c04e5df8914f60963f3b546622f6734f03d487c72"
+    },
+    "X2_URDF-v1.4.0/meshes/wide1_Link.stl": {
+      "bytes": 591984,
+      "sha256": "c858476345282813a6311bd0501787f15431f58daf638ce4381d241250c98075"
+    },
+    "X2_URDF-v1.4.0/meshes/wide2_Link.stl": {
+      "bytes": 1596384,
+      "sha256": "fd388efb484bb85ba2ce1cb9e3fd3a57953f3eb9bffe1e23ed0c6d53a71e014f"
+    },
+    "X2_URDF-v1.4.0/meshes/wide3_Link.stl": {
+      "bytes": 1411884,
+      "sha256": "a06d0c7e16ddd06e28a8e75c5a27c2e5fa025c00b79d973983f389cd08a380fb"
+    },
+    "X2_URDF-v1.4.0/meshes/wide_loop_Link.stl": {
+      "bytes": 435484,
+      "sha256": "31aa42a993b3364e16efa657700ffe621eeaa5994d415bbe1b77f0687419b2b8"
+    }
+  }
+}

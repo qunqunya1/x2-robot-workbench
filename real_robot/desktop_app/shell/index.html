@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://x2-teleop-replay.example; media-src 'self' https://x2-teleop-replay.example; object-src 'none'; frame-src 'none'; base-uri 'none'">
+  <title>X2 实机工作台</title>
+  <link rel="stylesheet" href="prototype.css">
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="icon" href="X2Robot.ico">
+  <script defer src="appearance.js"></script>
+  <script defer src="teleop_replay.js"></script>
+  <script defer src="teleop.js"></script>
+  <script defer src="workbench.js"></script>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="app-shell">
+    <div class="app-body">
+      <aside class="sidebar">
+        <div>
+          <div class="brand-box">
+            <img src="X2Robot.ico" alt="">
+            <div><div class="brand-name">X2 工作台</div><div class="brand-sub mono">ULTRA · XLQ-DEV</div></div>
+          </div>
+          <div class="nav-label">工作视图</div>
+          <nav class="nav-list" aria-label="工作视图">
+            <button type="button" class="nav-item active" data-view="control"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>控制面板</span><span id="controlBadge" class="nav-pill">待命</span></button>
+            <div id="panelSubnav" class="panel-subnav" role="group" aria-label="控制面板子页" hidden>
+              <button type="button" data-panel-tab="overview">总览 · 位姿与夹爪</button>
+              <button type="button" data-panel-tab="motion">运动控制</button>
+              <button type="button" data-panel-tab="force">六维力监测</button>
+              <button type="button" data-panel-tab="camera">机载 RGB-D 相机</button>
+            </div>
+            <button type="button" class="nav-item" data-view="teleop"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="3"/><path d="M3 12h4m10 0h4m-11 0h4"/></svg>X2 遥操</span><span id="teleopBadge" class="nav-pill">待命</span></button>
+            <button type="button" class="nav-item" data-view="yolo"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>YOLO 预览</span><span id="yoloBadge" class="nav-pill">待命</span></button>
+            <button type="button" class="nav-item" data-view="capture"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/></svg>RGB-D 采集</span><span id="familyBadge" class="nav-pill mono">DT6</span></button>
+            <button type="button" class="nav-item" data-view="gravity"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4v16h16M7 15l4-5 4 3 5-7"/></svg>重力采集</span></button>
+            <button type="button" class="nav-item" data-view="drag"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3m-6 14 3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/></svg>拖拽采集</span></button>
+            <button type="button" class="nav-item" data-action="toggleLogs"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>运行日志</span><span id="logCount" class="nav-pill mono">0</span></button>
+          </nav>
+        </div>
+        <div class="sidebar-footer">
+          <div class="meta-row"><span class="meta-k">连接目标</span><span class="meta-v mono" id="robotHostLabel">10.0.1.41</span></div>
+          <div class="meta-row"><span class="meta-k">机载容器</span><span class="meta-v mono">x2-xlq-dev</span></div>
+          <div class="meta-row"><span class="meta-k">归属标签</span><span class="meta-v mono">dev.owner=xlq</span></div>
+          <div class="meta-row"><span class="meta-k" id="sourceLabel">连接状态</span><span class="meta-v" id="tunnelState">未连接</span></div>
+        </div>
+      </aside>
+      <div class="workspace">
+        <header class="topbar">
+          <div class="topbar-left">
+            <div class="status-pill" role="status"><span class="dot-indicator"></span><span id="panelStatus">未连接</span></div>
+            <span class="host-label mono" id="endpointLabel">agi@10.0.1.41 · 8765</span>
+            <select class="robot-host" id="robotHost" aria-label="实机地址" hidden disabled>
+              <option value="10.0.1.41">有线 · 10.0.1.41</option>
+              <option value="192.168.31.149">Wi-Fi · 192.168.31.149</option>
+            </select>
+          </div>
+          <div class="topbar-right">
+            <button class="btn btn-theme" id="themeBtn" type="button" aria-controls="themePopover" aria-expanded="false"><span class="swatch-dot"></span>外观与背景</button>
+            <button class="btn" data-action="container" data-standby type="button">启动 xlq 容器</button>
+            <button class="btn" data-action="demo" data-standby type="button">离线演示</button>
+            <button class="btn btn-primary" data-action="connect" data-standby type="button">连接实机</button>
+            <button class="btn" id="splitButton" data-action="split" data-session type="button" aria-pressed="false" hidden>左右分屏</button>
+            <button class="btn" data-action="quickCapture" data-session type="button" hidden>一键采集</button>
+            <button class="btn" data-action="disconnect" data-session type="button" hidden>断开面板</button>
+            <button class="btn" data-action="listContainers" type="button" disabled>搜索在线容器</button>
+            <button class="btn container-stop-button" data-action="stopContainer" type="button" disabled>停止 xlq 容器</button>
+            <button class="btn stop-button" data-action="estop" data-session type="button" hidden>阻尼急停 · Kp=0</button>
+          </div>
+        </header>
+        <div id="errorNotice" class="error-notice" hidden><span id="errorText" role="alert"></span><button type="button" class="text-btn" data-action="dismissError">关闭提示</button></div>
+        <main class="content">
+        <section class="stage" id="welcomeView">
+          <div class="hero">
+            <div class="hero-badge">
+              <svg class="sparkle-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+              <span>Agibot X2 · 双臂主动感知连接器配准平台</span>
+            </div>
+            <div class="hero-icon-wrap">
+              <div class="hero-icon-inner">
+                <img src="X2Robot.ico" alt="X2" />
+              </div>
+            </div>
+            <h1 class="hero-title">X2 双臂连接器实机工作台</h1>
+            <p class="hero-desc">
+              统一管理机载容器、SSH 安全转发、双臂阻抗控制、YOLOv8n-seg v2 实时分割与同步 RGB-D 采集。<br/>
+              关闭窗口仅断开本地转发与预览，机载服务保持独立运行。
+            </p>
+          </div>
+
+          <section class="cards-grid">
+            <article class="glass-card featured">
+              <div>
+                <div class="card-head">
+                  <div class="card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+                  </div>
+                  
+                </div>
+                <div class="card-title">连接 X2 实机面板</div>
+                <p class="card-text">按顶部选中的地址连接，优先复用对应的本机转发。启动机载 Dashboard 前会核验 xlq 容器归属。</p>
+              </div>
+              <div>
+                <div class="card-meta mono" id="robotConnectHint">agi@10.0.1.41 · 本机 8765</div>
+                <button class="btn btn-primary card-btn" data-action="connect" type="button">立即连接实机 →</button>
+              </div>
+            </article>
+
+            <article class="glass-card">
+              <div>
+                <div class="card-head">
+                  <div class="card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  </div>
+                  
+                </div>
+                <div class="card-title">启动离线演示</div>
+                <p class="card-text">在本机 Pinocchio 环境模拟双臂关节、笛卡尔位姿与虚拟相机画面，零实机通信，适合调试界面与流程预演。</p>
+              </div>
+              <div>
+                <div class="card-meta mono">本地 Pinocchio 环境</div>
+                <button class="btn card-btn" data-action="demo" type="button">启动离线演示</button>
+              </div>
+            </article>
+
+            <article class="glass-card">
+              <div>
+                <div class="card-head">
+                  <div class="card-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                  </div>
+                  
+                </div>
+                <div class="card-title">xlq 容器</div>
+                <p class="card-text">管理专属容器 x2-xlq-dev。停止前需要释放机载关节发布权。</p>
+              </div>
+              <div>
+                <div class="card-meta mono">标签: dev.owner=xlq</div>
+                <button class="btn card-btn" data-action="container" type="button">检查 / 启动容器</button>
+                <button class="btn card-btn" data-action="listContainers" type="button" disabled>搜索在线容器</button>
+                <button class="btn card-btn container-stop-button" data-action="stopContainer" type="button" disabled>停止 xlq 容器</button>
+              </div>
+            </article>
+          </section>
+
+          <section class="preflight-bar">
+            <div class="pf-item">
+              <span class="pf-k">本机推理权重</span>
+              <span class="pf-v mono" id="weightCheck">正在检查…</span>
+            </div>
+            <div class="pf-item">
+              <span class="pf-k">离线演示环境</span>
+              <span class="pf-v mono" id="demoCheck">正在检查…</span>
+            </div>
+            <div class="pf-item">
+              <span class="pf-k">SSH 认证方式</span>
+              <span class="pf-v" id="sshCheck">正在检查…</span>
+            </div>
+            <div class="pf-item">
+              <span class="pf-k">安全边界</span>
+              <span class="pf-v warn">连接后由操作者手动接管</span>
+            </div>
+          </section>
+        </section>
+          <section id="containersView" class="stage" hidden aria-labelledby="containersHeading">
+            <article class="glass-card container-panel">
+              <div class="pane-heading">
+                <div><h2 id="containersHeading">在线容器</h2><small id="containerHost" class="mono"></small></div>
+                <button class="btn" data-view="control" type="button">返回面板</button>
+              </div>
+              <p id="containerInventoryStatus" role="status"></p>
+              <div class="container-list-controls">
+                <label>选择容器<select id="containerChoice" disabled></select></label>
+                <button class="btn" data-action="listContainers" type="button" disabled>刷新列表</button>
+                <button class="btn container-stop-button" data-action="stopListedContainer" type="button"
+                  aria-describedby="containerChoiceHint" disabled>停止所选容器</button>
+              </div>
+              <p id="containerIdentity" class="mono" hidden></p>
+              <p id="containerChoiceHint"></p>
+            </article>
+          </section>
+          <section id="liveView" class="live-view" hidden aria-label="实时工作区">
+            <article id="controlPane" class="live-pane"><div class="pane-heading"><strong>双臂控制面板</strong><span id="controlMode" class="mono"></span></div><div id="controlSlot" class="view-slot"><span id="controlPlaceholder">正在等待控制面板…</span></div></article>
+            <article id="yoloPane" class="live-pane"><div class="pane-heading"><strong>YOLOv8n-seg v2</strong><button id="yoloToggle" class="btn" data-action="startYolo" type="button">启动预览</button></div><div id="yoloSlot" class="view-slot"><span id="yoloPlaceholder">先开启控制面板里的相机预览，再启动检测。</span></div></article>
+            <article id="jointPane" class="live-pane joint-capture-pane" hidden aria-label="双臂关节快照">
+              <div class="pane-heading"><strong>双臂关节快照</strong><button class="btn btn-primary" type="button" data-action="captureJointPose" aria-describedby="jointCaptureHint">采集当前姿态</button></div>
+              <p class="quality-note joint-help">在左侧选择笛卡尔阻抗并接管，再打开双臂拖拽。停稳后即可采集。</p>
+              <p id="jointCaptureHint" class="joint-capture-hint" role="status">连接面板后可采集当前姿态。</p>
+              <div class="joint-table-scroll" tabindex="0" aria-label="查看双臂关节数据">
+                <table id="jointCaptureTable" class="gravity-table joint-capture-table" hidden>
+                  <thead><tr><th scope="col">关节</th><th scope="col">角度（°）</th><th scope="col">模型</th><th scope="col">反馈</th><th scope="col">残差</th></tr></thead>
+                  <tbody id="jointCaptureRows"></tbody>
+                </table>
+              </div>
+              <div class="joint-capture-footer"><small id="jointCaptureMeta" aria-live="polite"></small><button class="btn" type="button" data-action="openJointPose">打开 CSV 目录</button></div>
+            </article>
+          </section>
+          <section id="captureView" class="capture-view" hidden aria-label="RGB-D 采集">
+            <article class="capture-config">
+              <h2>同步采集参数</h2>
+              <form id="captureForm">
+                <fieldset><legend>连接器型号</legend><div class="choice-grid models">
+                  <label><input type="radio" name="family" value="DT2">DT2</label>
+                  <label><input type="radio" name="family" value="DT3">DT3</label>
+                  <label><input type="radio" name="family" value="DT4">DT4</label>
+                  <label><input type="radio" name="family" value="DT6" checked>DT6</label>
+                  <label><input type="radio" name="family" value="DT8">DT8</label>
+                  <label><input type="radio" name="family" value="DT12">DT12</label>
+                </div></fieldset>
+                <fieldset><legend>插头所在机械臂</legend><div class="choice-grid sides">
+                  <label><input type="radio" name="side" value="right" checked>右臂 · 插头</label>
+                  <label><input type="radio" name="side" value="left">左臂 · 插头</label>
+                </div></fieldset>
+                <label class="replay-switch"><input type="checkbox" name="replay" checked><span><b>采集后运行严格回放</b><small>在本机计算分割、配准与动作预检。</small></span></label>
+                <div class="capture-actions"><button class="btn btn-primary" type="submit" data-action="capture">采集一帧同步 RGB-D</button><p id="captureStatus" role="status">连接实机后可开始采集。</p></div>
+              </form>
+            </article>
+            <article class="capture-results">
+              <div class="pane-heading"><div><h2>最近一次采集与质检</h2><small id="captureName" class="mono"></small></div><button class="btn" data-action="openCapture" type="button">打开输出目录</button></div>
+              <div class="capture-image"><img id="captureImage" hidden alt="本次捕获图像与严格回放的掩膜对比"><p id="captureImagePlaceholder">采集结果将在这里显示。</p></div>
+              <div id="qualityMetrics" class="quality-grid" hidden></div>
+              <div id="partMetrics" class="part-grid" hidden></div>
+              <p class="quality-note" id="captureNote" hidden></p>
+            </article>
+          </section>
+          <section id="gravityView" class="capture-view" hidden aria-label="重力采集">
+            <article class="capture-config gravity-config">
+              <h2>左肩俯仰六点采集</h2>
+              <p class="quality-note">空腕测试会移动左肩。开始前确认机器人支撑稳固、活动范围内无人或障碍，并能全程目视和操作急停。</p>
+              <div id="gravityTargets" class="gravity-targets mono" hidden></div>
+              <div class="gravity-controls">
+                <button class="btn" type="button" data-action="prepareGravity" hidden>检查路径</button>
+                <button class="btn btn-primary" type="button" data-action="startGravity" aria-describedby="gravityStatus">开始六点采集</button>
+                <button class="btn" type="button" data-action="holdGravity" hidden>停止并保持</button>
+              </div>
+              <progress id="gravityProgress" max="6" value="0" aria-label="已采集点数"></progress>
+              <p id="gravityStatus" class="quality-note" role="status">连接实机后可开始采集。</p>
+            </article>
+            <article class="capture-results">
+              <div class="pane-heading"><h2>重力补偿残差</h2><button class="btn" type="button" data-action="openGravity">打开 PNG 与 CSV 目录</button></div>
+              <div class="capture-image"><img id="gravityImage" hidden alt="左肩反馈力矩、模型重力和残差曲线"><p id="gravityPlaceholder">采集后的曲线会显示在这里。</p></div>
+              <table class="gravity-table" id="gravityTable" hidden>
+                <thead><tr><th scope="col">测点</th><th scope="col">实测角度</th><th scope="col">样本</th><th scope="col">均值（N·m）</th><th scope="col">RMS（N·m）</th></tr></thead>
+                <tbody id="gravityRows"></tbody>
+              </table>
+              <p id="gravityFailure" class="quality-note" hidden></p>
+            </article>
+          </section>
+          <section id="teleopView" class="teleop-view" aria-label="X2 遥操" hidden>
+            <header class="teleop-header">
+              <div>
+                <div class="teleop-heading"><h2>X2 遥操</h2><span class="nav-pill" id="teleopConnection">待命</span></div>
+                <p id="teleopStatus" role="status">连接 xlq 的实机面板后可启动遥操。</p>
+                <p id="stableStandHint" class="quality-note" hidden></p>
+              </div>
+              <div class="teleop-actions">
+                <button class="btn btn-primary" type="button" data-action="startTeleop" disabled>启动遥操</button>
+                <button class="btn" type="button" data-action="prepareStand" aria-describedby="stableStandHint" disabled>进入站姿预备</button>
+                <button class="btn" type="button" data-action="stableStand" aria-describedby="stableStandHint" disabled>进入稳定站立</button>
+                <button class="btn" type="button" data-action="startBalanceTeleop" disabled>启动原厂平衡遥操</button>
+                <button class="btn" type="button" data-action="stopTeleop" aria-keyshortcuts="Escape" title="遥操页快捷键 Esc" disabled>停止遥操</button>
+                <button class="btn" type="button" data-action="xrReset" disabled>XR 原生回零</button>
+                <button class="btn" type="button" data-action="teleopLogs">查看遥操日志</button>
+              </div>
+            </header>
+
+            <nav class="teleop-tabs" aria-label="遥操工作区">
+              <button type="button" data-teleop-tab="run">运行</button>
+              <button type="button" data-teleop-tab="settings">参数</button>
+              <button type="button" data-teleop-tab="data">采集数据</button>
+              <button type="button" data-teleop-tab="replay">回放</button>
+              <button type="button" data-teleop-tab="guide">手柄指南</button>
+            </nav>
+
+            <div class="teleop-grid" data-teleop-section="run">
+              <article class="teleop-card">
+                <h3>连接与控制权</h3>
+                <dl class="teleop-checks">
+                  <div><dt>机载面板</dt><dd id="teleopPanelCheck">未连接</dd></div>
+                  <div><dt>发布权限</dt><dd id="teleopLockCheck">待机</dd></div>
+                  <div><dt>Pico</dt><dd id="teleopXRCheck">—</dd></div>
+                  <div><dt>上次跟踪更新</dt><dd id="teleopXRAge" class="mono">—</dd></div>
+                </dl>
+                <div id="teleopCameras" class="teleop-camera-list" aria-label="相机话题发布端"></div>
+                <button class="btn" type="button" data-action="teleopCamera" disabled>打开机载 RGB-D 预览</button>
+                <label class="teleop-toggle">
+                  <input id="balanceWalking" type="checkbox" aria-describedby="balanceWalkingStatus">
+                  启用 Pico 走路 / 双臂切换（仅原厂平衡遥操）
+                </label>
+                <p id="balanceWalkingStatus" class="quality-note" role="status">左手柄 X 切换走路，再按一次停稳并切回双臂。</p>
+              </article>
+              <article class="teleop-card">
+                <h3>手柄输入</h3>
+                <div class="teleop-inputs">
+                  <label data-teleop-input="0"><span>左手握把</span><meter min="0" max="1"></meter><output>—</output></label>
+                  <label data-teleop-input="1"><span>右手握把</span><meter min="0" max="1"></meter><output>—</output></label>
+                  <label data-teleop-input="2"><span>左手扳机</span><meter min="0" max="1"></meter><output>—</output></label>
+                  <label data-teleop-input="3"><span>右手扳机</span><meter min="0" max="1"></meter><output>—</output></label>
+                </div>
+              </article>
+              <article class="teleop-card teleop-span">
+                <h3>原厂平衡遥操 · 双臂起点</h3>
+                <div class="teleop-fields">
+                  <label>已保存姿态<select id="balancePoseSelect"><option value="">没有已保存的姿态</option></select></label>
+                  <label>姿态名称<input id="balancePoseName" type="text" maxlength="40" placeholder="留空可自动命名"></label>
+                </div>
+                <div class="teleop-actions">
+                  <button class="btn btn-primary" type="button" data-action="restoreBalancePose" disabled>恢复双臂</button>
+                  <button class="btn" type="button" data-action="cancelBalancePose" hidden>取消恢复</button>
+                  <button class="btn" type="button" data-action="saveBalancePose" disabled>保存当前姿态</button>
+                  <button class="btn" type="button" data-action="renameBalancePose" disabled>重命名</button>
+                  <button class="btn" type="button" data-action="deleteBalancePose" disabled>删除</button>
+                </div>
+                <p id="picoBalancePoseStatus" class="quality-note">Pico 左手柄 Y 长按约半秒恢复所选姿态，再长按取消。</p>
+                <p id="balancePoseStatus" class="quality-note" role="status">在原厂平衡遥操中示教起点，姿态保存到本机。</p>
+              </article>
+              <article class="teleop-card teleop-span">
+                <div class="teleop-heading">
+                  <h3>本段采集</h3><span id="teleopRecordState" class="nav-pill">待命</span>
+                  <label class="teleop-toggle teleop-sound"><input id="teleopSound" type="checkbox" checked>提示音</label>
+                </div>
+                <p id="teleopRecordDetail" role="status">使用 App 或 Pico 手柄 B 键开始采集。</p>
+                <div class="teleop-actions">
+                  <button class="btn" type="button" data-action="recordTeleop" disabled>开始采集</button>
+                  <button class="btn" type="button" data-action="saveTeleop" disabled>停止并保存</button>
+                  <button class="btn" type="button" data-action="discardTeleop" disabled>丢弃本段</button>
+                </div>
+              </article>
+            </div>
+
+            <form id="teleopSettings" class="teleop-grid" data-teleop-section="settings" hidden>
+              <article class="teleop-card teleop-span">
+                <h3>下次启动配置</h3>
+                <p class="quality-note">参数保存在本机，在下次启动时应用。</p>
+                <div class="teleop-actions" aria-label="遥操配置预设">
+                  <button class="btn" type="button" data-teleop-profile="standard">标准</button>
+                  <button class="btn" type="button" data-teleop-profile="precision">精细操作</button>
+                  <button class="btn" type="button" data-teleop-profile="capture">数据采集</button>
+                </div>
+              </article>
+              <article class="teleop-card">
+                <h3>双臂响应</h3>
+                <div class="teleop-fields">
+                  <label>位移倍率<input name="scale" type="number" min="0.25" max="1.2" step="0.01" required></label>
+                  <label>控制频率（Hz）<input name="control_hz" type="number" min="15" max="50" required></label>
+                  <label>关节单步上限（rad）<input name="max_step" type="number" min="0.01" max="1" step="0.01" required></label>
+                </div>
+                <label class="teleop-toggle"><input name="ruckig" type="checkbox">Ruckig 轨迹平滑</label>
+                <details class="teleop-limits">
+                  <summary>Ruckig 运动约束</summary>
+                  <div class="teleop-fields">
+                    <label>速度（rad/s）<input name="max_velocity" type="number" min="0.1" max="1.2" step="0.1" required></label>
+                    <label>加速度（rad/s²）<input name="max_acceleration" type="number" min="0.2" max="4" step="0.1" required></label>
+                    <label>加加速度（rad/s³）<input name="max_jerk" type="number" min="1" max="40" step="1" required></label>
+                  </div>
+                </details>
+                <label class="teleop-toggle"><input name="diagnostics" type="checkbox">记录 IK 原始目标、裁剪和最终目标</label>
+              </article>
+              <article class="teleop-card">
+                <h3>相机与采样</h3>
+                <div class="teleop-fields">
+                  <label>相机通道<select name="camera" required><option value="all">头部与双腕</option><option value="head">仅头部</option><option value="off">关闭</option></select></label>
+                  <label>JPEG 质量<input name="jpg" type="number" min="40" max="100" required></label>
+                  <label>采集频率（Hz）<input name="log_hz" type="number" min="5" max="30" required></label>
+                </div>
+                <label class="teleop-toggle"><input name="depth" type="checkbox">保存头部深度</label>
+                <label class="teleop-toggle"><input name="compress" type="checkbox">压缩保存彩色图像</label>
+                <label class="teleop-toggle"><input name="logging" type="checkbox">启用采集，可用 App 或手柄 B 键触发</label>
+                <label class="teleop-toggle"><input name="decode" type="checkbox">保存校验时解码图像</label>
+              </article>
+            </form>
+
+            <div class="teleop-grid" data-teleop-section="data" hidden>
+              <article class="teleop-card teleop-span">
+                <div class="teleop-heading">
+                  <h3>已保存的机载采集记录</h3>
+                  <button class="btn" type="button" data-action="listTeleop" disabled>刷新列表</button>
+                </div>
+                <p id="teleopDataStatus" role="status">连接实机面板后可查看专属容器的采集记录。</p>
+                <p id="teleopDisk" class="quality-note" hidden></p>
+                <label class="teleop-clip-label" for="teleopClip">选择一段记录</label>
+                <select id="teleopClip" disabled><option value="">暂无已加载的采集记录</option></select>
+                <p id="teleopQuality" role="status" hidden></p>
+                <div class="teleop-actions">
+                  <button class="btn" type="button" data-action="inspectTeleop" disabled>健康检查</button>
+                  <button class="btn" type="button" data-action="preflightTeleop" disabled>轨迹预检</button>
+                  <button class="btn" type="button" data-action="exportTeleop" disabled>导出 LeRobot v3</button>
+                  <button class="btn" type="button" data-action="downloadTeleop" disabled>下载原始记录</button>
+                  <button class="btn" type="button" data-action="downloadTeleopExport" disabled>下载数据集</button>
+                  <button class="btn" type="button" data-action="openTeleopDownload" disabled>打开本机输出</button>
+                  <button class="btn teleop-delete" type="button" data-action="deleteTeleop" disabled>删除原始记录</button>
+                </div>
+              </article>
+              <article class="teleop-card">
+                <h3>合并导出 LeRobot v3</h3>
+                <div class="replay-toolbar">
+                  <label>范围 <select id="teleopBatchScope"><option value="session">整个会话</option><option value="clips">选中的采集段</option></select></label>
+                  <label id="teleopBatchSessionField">采集会话 <select id="teleopBatchSession" disabled></select></label>
+                </div>
+                <label id="teleopBatchClipsField" class="teleop-batch-field" hidden>合并采集段（可多选）
+                  <select id="teleopBatchClips" size="5" multiple disabled></select>
+                </label>
+                <label class="teleop-batch-field">任务描述（可选）
+                  <input id="teleopBatchTask" maxlength="100" placeholder="DT6_connector_insert">
+                </label>
+                <div class="teleop-actions"><button class="btn" type="button" data-action="exportTeleopBatch" disabled>合并导出</button></div>
+              </article>
+              <article class="teleop-card">
+                <h3>已合并的数据集</h3>
+                <label class="teleop-batch-field">数据集 <select id="teleopBatchDataset" disabled></select></label>
+                <div class="teleop-actions"><button class="btn" type="button" data-action="downloadTeleopBatch" disabled>下载完整数据集</button></div>
+              </article>
+            </div>
+
+            <div class="replay-layout" data-teleop-section="replay" hidden>
+              <article class="teleop-card">
+                <div class="replay-toolbar">
+                  <button id="replayOpen" class="btn btn-primary" type="button" data-action="openReplayFolder">打开本地数据集</button>
+                  <label>采集段 <select id="replayEpisode" disabled></select></label>
+                  <button id="replayLoad" class="btn" type="button" data-action="loadReplayEpisode" disabled>加载</button>
+                </div>
+                <form id="replayPathForm" class="replay-toolbar replay-path">
+                  <input id="replayPath" type="text" aria-label="本地数据集路径" placeholder="也可粘贴本地数据集目录" required>
+                  <button id="replayOpenPath" class="btn" type="submit">打开路径</button>
+                </form>
+                <p id="replayStatus" role="status">选择已下载的 LeRobot v3 数据集目录。</p>
+              </article>
+              <div id="replayContent" class="replay-layout" hidden>
+                <article class="teleop-card">
+                  <div class="replay-toolbar">
+                    <button id="replayPlay" class="btn btn-primary" type="button">播放</button>
+                    <button id="replayPrev" class="btn" type="button">上一帧</button>
+                    <button id="replayNext" class="btn" type="button">下一帧</button>
+                    <label>倍速 <select id="replaySpeed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+                    <output id="replayTime" class="mono"></output>
+                    <output id="replayFrameLabel" class="mono"></output>
+                  </div>
+                  <input id="replayFrame" type="range" min="0" max="0" step="1" value="0" aria-label="回放时间轴">
+                  <p id="replayWarnings" class="quality-note" role="status" hidden></p>
+                </article>
+                <div class="replay-panes">
+                  <article class="teleop-card replay-camera-card">
+                    <div class="replay-toolbar">
+                      <h3>数据集视频</h3>
+                      <label>视角 <select id="replayCamera"></select></label>
+                    </div>
+                    <div id="replayCameras" class="replay-cameras"></div>
+                    <p id="replayVideoNote" class="quality-note"></p>
+                  </article>
+                  <article class="teleop-card">
+                    <div class="replay-toolbar">
+                      <h3>X2 双臂动作</h3>
+                      <label>数据 <select id="replayTrack"></select></label>
+                      <label>视角 <select id="replayView"><option value="0.55">斜视</option><option value="0">正面</option><option value="1.57">侧面</option></select></label>
+                    </div>
+                    <div class="replay-visual"><canvas id="replayPose" aria-label="X2 双臂运动学回放"></canvas></div>
+                    <p id="replayModelNote" class="quality-note"></p>
+                  </article>
+                  <article class="teleop-card">
+                    <div class="replay-toolbar"><h3>动作曲线</h3><label>关节或分量 <select id="replayJoint"></select></label></div>
+                    <output id="replayValue" class="replay-values mono"></output>
+                    <canvas id="replayCurve" aria-label="所选关节的数值曲线"></canvas>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <div class="teleop-grid" data-teleop-section="guide" hidden>
+              <article class="teleop-card">
+                <h3>Pico 按键</h3>
+                <dl class="teleop-checks">
+                  <div><dt>左右握把</dt><dd>接管对应手臂。转身后松开再握，按当前头显朝向重新对齐</dd></div>
+                  <div><dt>左右扳机</dt><dd>控制对应夹爪</dd></div>
+                  <div><dt><kbd>B</kbd></dt><dd>开始采集，再按保存</dd></div>
+                  <div><dt>右摇杆按下</dt><dd>丢弃本段采集</dd></div>
+                  <div><dt>左手柄 <kbd>X</kbd></dt><dd>切换走路，再按一次停稳并切回双臂遥操</dd></div>
+                  <div><dt>左摇杆 / 右摇杆左右</dt><dd>走路模式下移动 / 转向，回中停止行走</dd></div>
+                  <div><dt>左手柄 Y 长按约半秒</dt><dd>原厂平衡遥操中恢复所选双臂起点，松开再长按可取消</dd></div>
+                  <div><dt>右菜单键长按约 0.5 秒</dt><dd>触发遥操软件急停</dd></div>
+                </dl>
+              </article>
+              <article class="teleop-card">
+                <h3>接管与退出</h3>
+                <ul class="teleop-guide">
+                  <li>在 Pico 打开 XRoboToolkit，启用控制器跟踪并开启发送。</li>
+                  <li>接管前确认机器人有独立支撑。遥操期间使用实体急停。</li>
+                  <li>停止后待发布权限回读，再从当前姿态接管。</li>
+                  <li>当前入口控制双臂与夹爪，头部跟随未接通实机输出。</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+        </main>
+
+        <section class="log-drawer" id="logDrawer" hidden aria-label="运行日志">
+          <div class="pane-heading">
+            <strong>运行日志</strong>
+            <label class="log-filter">来源 <select id="logFilter"><option value="">全部</option><option>工作台</option><option>实机</option><option>容器</option><option>面板</option><option>演示</option><option>YOLO</option><option>采集</option><option>重力采集</option><option>拖拽采集</option><option>遥操</option></select></label>
+            <div class="log-actions"><button class="btn" data-action="copyLogs" type="button">复制日志</button><button class="btn" data-action="clearLogs" type="button">清空</button><button class="btn" data-action="toggleLogs" type="button">收起</button></div>
+          </div>
+          <div id="logLines" class="mono" role="log" aria-live="off"></div>
+        </section>
+        <footer class="log-strip">
+          <div class="log-left"><span class="log-badge" id="lastLogSource">工作台</span><span id="lastLogText">等待启动工作会话</span></div>
+          <button class="text-btn" id="logToggle" data-action="toggleLogs" type="button" aria-controls="logDrawer" aria-expanded="false">展开运行日志 ▴</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <div class="theme-popover" id="themePopover">
+          <div class="pop-header">
+            <div>
+              <div class="pop-title">外观与动态背景</div>
+              <div class="pop-sub">支持预设主题、任意背景底色与点波光效</div>
+            </div>
+            <button class="pop-close" id="popClose" type="button" aria-label="关闭外观面板">&#10005;</button>
+          </div>
+
+          <div>
+            <div class="section-label"><span>精选氛围预设</span><span class="mono" id="activePresetName">Gemini 星海</span></div>
+            <div class="preset-grid" id="presetGrid"></div>
+          </div>
+
+          <div>
+            <div class="section-label"><span>自定义颜色（自动适配文字与玻璃对比度）</span></div>
+            <div class="color-row">
+              <div class="color-box">
+                <label for="bgColorInput">
+                  <span>背景主色</span>
+                  <span class="color-hex mono" id="bgHexText">#080C16</span>
+                </label>
+                <input type="color" id="bgColorInput" value="#080c16" />
+              </div>
+              <div class="color-box">
+                <label for="waveColorInput">
+                  <span>波浪光色</span>
+                  <span class="color-hex mono" id="waveHexText">#4285F4</span>
+                </label>
+                <input type="color" id="waveColorInput" value="#4285f4" />
+              </div>
+            </div>
+            <div class="quick-swatches" id="quickSwatches" title="快捷背景色"></div>
+          </div>
+
+          <div>
+            <div class="section-label"><span>点波动态模式</span></div>
+            <div class="seg-group" id="motionGroup">
+              <button class="seg-btn active" data-motion="flow" type="button">流体波浪</button>
+              <button class="seg-btn" data-motion="calm" type="button">极慢呼吸</button>
+              <button class="seg-btn" data-motion="static" type="button">静止点阵</button>
+              <button class="seg-btn" data-motion="off" type="button">纯净背景</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-label"><span>点波亮度 / 浓度</span><span class="mono" id="intensityVal">85%</span></div>
+            <input type="range" class="range-input" id="intensityRange" min="20" max="130" value="85" />
+          </div>
+
+          <div class="switch-row">
+            <span>实机控制或 YOLO 实时流中自动暂停</span>
+            <button class="toggle-pill" id="autoPauseToggle" type="button" role="switch" aria-checked="true" aria-label="实时流自动暂停"></button>
+          </div>
+        </div>
+</body>
+</html>
